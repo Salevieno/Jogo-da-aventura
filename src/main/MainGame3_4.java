@@ -6,17 +6,17 @@ import java.awt.EventQueue ;
  * made with love by Salevieno and Larissa
  * @author Salevieno
  * @author Larissa
- * @version 0.113
+ * @version 0.114
  * @since 2022
  */
 public class MainGame3_4
 {
-	private static final String VERSION = "0.113" ;
+	private static final String VERSION = "0.114" ;
 		
 	public static void main(String[] args)
 	{
 		EventQueue.invokeLater(() -> {
-			GameFrame.create() ;
+            GameFrame.create() ;
 			GameFrame gameFrame = GameFrame.getMe() ;
 			gameFrame.setVisible(true) ;
 		}) ;

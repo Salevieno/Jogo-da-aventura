@@ -642,7 +642,7 @@ public abstract class LiveBeing implements Drawable
 	
 	public void resetBattleActions() { battleActionCounter.restart() ; }
 	
-	private int totalPower()
+	public int totalPower()
 	{
 		LiveBeing defender = new Creature(CreatureType.getAll().get(0)) ;		
 		int totalPower = (int) (10000 / timeToWin(defender)) ;

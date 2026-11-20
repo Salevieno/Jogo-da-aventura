@@ -47,9 +47,9 @@ public class Creature extends LiveBeing
 		this.range = CT.getRange();
 		this.step = CT.getStep();
 		this.atkElem = CT.getAtkElem();
-		this.mpCounter = new GameTimer(CT.getMpTimerDuration() / 1.0);
+		this.mpCounter = new GameTimer(CT.getMpTimerDuration());
 		this.satiationCounter = new GameTimer(CT.getSatiationTimerDuration());
-		this.battleActionCounter = new GameTimer(CT.getBattleActionTimerDuration() * 5.0) ;
+		this.battleActionCounter = new GameTimer(CT.getBattleActionTimerDuration()) ;
 		this.movingTimer = new GameTimer(CT.getMovingTimerDuration()) ;
 		this.combo = new ArrayList<>() ;
 		this.hitbox = CT.getHitboxType().equals("circle") ? new HitboxCircle(new Point(), size.width / 2) : new HitboxRectangle(new Point(), size) ;
