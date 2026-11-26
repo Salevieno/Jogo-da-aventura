@@ -9,6 +9,7 @@ import graphics.Align;
 import main.GameFrame;
 import main.GamePanel;
 import main.Palette;
+import utilities.Util;
 
 public class Screen
 {
@@ -78,6 +79,14 @@ public class Screen
 	{
 		return (borders[0] < pos.x & borders[1] < pos.y & pos.x < borders[2] & pos.y < borders[3]) ;
 	}
+
+    public Point2D.Double randomPosWithinBorders()
+    {
+        Point2D.Double minCoord = new Point2D.Double(borders[0], borders[1]) ;        
+        Dimension range = new Dimension(borders[2] - borders[0], borders[3] - borders[1]) ;
+
+        return Util.randomPosDouble(minCoord, range, new Dimension(1, 1)) ;
+    }
 	
 	public Point pos(double x, double y)
 	{

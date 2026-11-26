@@ -25,7 +25,6 @@ import main.GameTimer;
 import main.Log;
 import maps.GameMap;
 import screen.Screen;
-import screen.Sky;
 import spells.Spell;
 import utilities.Util;
 
@@ -70,10 +69,11 @@ public class Creature extends LiveBeing
  		setPos(pos) ;
         this.attributeBar = new AttributeBar(0, new Point(headPos().x - size.width / 2, headPos().y)) ;
  	}
+
  	
  	public Creature(CreatureType CT)
 	{
- 		this(CT, Util.randomPosDouble(new Point2D.Double(0, (int) (0.2*Screen.getMe().mapSize().height)), new Dimension(Screen.getMe().getSize().width, (int) ((1 - (double)(Sky.getHeight())/Screen.getMe().getSize().height) * Screen.getMe().getSize().height)), new Dimension(1, 1))) ;
+ 		this(CT, Screen.getMe().randomPosWithinBorders()) ;
 	}
 
 	public CreatureType getType() {return type ;}
@@ -113,11 +113,7 @@ public class Creature extends LiveBeing
 	
 	public void setRandomPos()
 	{
-		Screen screen = Screen.getMe() ;
-		Point2D.Double minCoord = new Point2D.Double(0, (int) (0.2*screen.mapSize().height)) ;
-		Dimension range = new Dimension(screen.mapSize().width, (int) (screen.getBorders()[3] - screen.getBorders()[1])) ;
-		Dimension step = new Dimension(1, 1) ;
-		setPos(Util.randomPosDouble(minCoord, range, step)) ;
+		setPos(Screen.getMe().randomPosWithinBorders()) ;
 	}
 	
 	private void switchDirection() { setDir(randomNewDirection(dir)) ;}

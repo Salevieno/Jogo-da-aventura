@@ -3,7 +3,6 @@ package maps;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Point;
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -283,8 +282,7 @@ public class FieldMap extends GameMap
 			if (creatureTypeID <= -1) { continue ;}
 			
 			CreatureType creatureType = CreatureType.getAll().get(creatureTypeID);
-			Point2D.Double randomPos = randomPosOnLandDouble() ;
-			Creature creature = new Creature(creatureType, randomPos) ;
+			Creature creature = new Creature(creatureType, Screen.getMe().randomPosWithinBorders()) ;
             creature.setMap(this) ;
 			creatures.add(creature) ;
 		}

@@ -44,7 +44,6 @@ public class Game
     // TODO criar lista de itens usáveis e remover apenas os usáveis
     // TODO corrigir funcionamento das magias
 	// ideia de magia - todo personagem pode inspecionar para aprender 1 att ou 2 da criatura, mas tem que estar perto e isso pode provocar certas criaturas meio agressivas
-	// TODO corrigir bug - quando criaturas estão muito próximas à borda do mapa, não conseguem se movimentar em nenhuma direção
     // TODO remapeamento de teclas
 		// movimento -> WASD e setas | analogico
         // interação -> e | Y
