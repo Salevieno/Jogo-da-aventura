@@ -20,6 +20,8 @@ public class NPCQuest extends NPC
         this.questID = questID ;
     }
 
+	public int getQuestID() { return questID ;}
+
 	protected void onEndInteraction() { }
 
 	public void act(Player player, Pet pet, String action)

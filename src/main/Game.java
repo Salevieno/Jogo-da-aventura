@@ -44,23 +44,27 @@ public class Game
     // TODO criar lista de itens usáveis e remover apenas os usáveis
     // TODO corrigir funcionamento das magias
 	// ideia de magia - todo personagem pode inspecionar para aprender 1 att ou 2 da criatura, mas tem que estar perto e isso pode provocar certas criaturas meio agressivas
-	// TODO remapeamento de teclas
-		// WASD e setas -> movimento
-		// tab (segurando) -> mapa
+	// TODO corrigir bug - quando criaturas estão muito próximas à borda do mapa, não conseguem se movimentar em nenhuma direção
+    // TODO remapeamento de teclas
+		// movimento -> WASD e setas | analogico
+        // interação -> e | Y
+        // quest -> q | L1
 		// bag
-		// att window
-		// pet
 		// atk
 		// def
-		// ride
+        // magias 1 -> F12
+        // fish -> próximo a uma lagoa + botão de interação
+		// ride -> apenas com um npc
 		// tent
 		// dig
-		// bestiary
-		// hints
 		// hot keys
+		// tab (segurando) -> mapa
+		// att window -> status
+		// pet -> status
+		// bestiary -> status
+		// hints -> apenas no início do jogo
 	// optionalTODO - unificar throw item, calcPhysicalAtk e useSpell dos liveBeings
 	// optionalTODO - magias e flechas são projéteis que precisam acertar o oponente para dar dano
-    // TODO corrigir criaturas ficando presas nos cantos do mapa
     // optionalTODO window shake
     // optionalTODO animação item indo até a mochila ao ser adicionado
 

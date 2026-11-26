@@ -168,6 +168,7 @@ public class Quest
 		
 	}
 
+    public int getId() {return id ;}
 	public String getName() {return name ;}
 	public Map<Integer, Integer> getCounter() {return reqCreaturesCounter ;}
 	public Map<Integer, Integer> getReqCreatureIDs() {return reqCreatureTypeIDs ;}

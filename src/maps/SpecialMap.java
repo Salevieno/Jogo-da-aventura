@@ -27,7 +27,7 @@ public class SpecialMap extends GameMap
 	
 	public SpecialMap(int id, String Name, Continents Continent, int[] Connections, Image image, Clip music, List<TreasureChest> treasureChests, List<SpriteAnimation> animations)
 	{
-		super(id, Name, Continent, Connections, image, music, null, null, null, animations) ;
+		super(id, Name, Continent, Connections, image, music, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), animations) ;
 		
 		treasureChests.forEach(chest -> mapElems.add(chest)) ;
 

@@ -36,7 +36,7 @@ public abstract class NPCData
             new NPCQuest(NPCJobs.questExp.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.questExp), i) ;
         }
 
-        for (int i = 0 ; i <= 64 - 1 ; i += 1) // number of quest NPCs
+        for (int i = 0 ; i <= 59 - 1 ; i += 1) // number of quest NPCs
         {
             new NPCQuest(NPCJobs.questItem.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.questItem), i + 5) ;
         }
