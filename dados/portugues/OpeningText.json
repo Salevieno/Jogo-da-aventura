@@ -1,0 +1,21 @@
+{
+    "stepMessage":
+    [
+        "", "Qual o seu nome?", "", "", "", ""
+    ],
+    "buttonNames":
+    [
+        "Novo jogo", "Carregar jogo",
+        "Qual é o seu nome",
+        "Masculino", "Feminino",
+        "Fácil", "Médio", "Difícil",
+        "Cavaleiro", "Mago", "Arqueiro", "Animal", "Ladrão"
+    ],
+    "jobDescription": [
+        "Cavaleiros são poderosos guerreiros corpo-a-corpo. Eles tem grande ataque, poder e vitalidade e são os guerreiros mais fortes do reino.",
+        "Magos tem o maior poder mágico. Eles controlam os elementos e podem usar poderes sobrenaturais para manipular a magia e a vida.",
+        "Arqueiros são guerreiros especializados em luta à distância. Eles usam poder físico combinado com o poder dos elementos.",
+        "Animais vivem em harmonia com a natureza e podem usufruir dos seus poderes. Eles tem grande poder sobre a vida e incrível agilidade.",
+        "Ladrões são os mais ágeis em todo o reino. Eles atacam cruelmente qualquer inimigo que cruze o seu caminho buscando poder e riqueza."
+    ]
+}

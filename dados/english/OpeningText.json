@@ -1,0 +1,26 @@
+{
+    "stepMessage":
+    [
+        "Welcome to the game of adventure!",
+        "What is your name?",
+        "Are you a boy or a girl?",
+        "Choose your difficulty level.",
+        "Choose your job.",
+        "Your adventure begins now!"
+    ],
+    "buttonNames":
+    [
+        "New Game", "Load Game",
+        "What is your name",
+        "Male", "Female",
+        "Easy", "Medium", "Hard",
+        "Knight", "Mage", "Archer", "Animal", "Thief"
+    ],
+    "jobDescription": [
+        "Knights are powerful melee warriors. They have great attack, power and vitality and are the strongest warriors in the realm.",
+        "Mages have the greatest magical power. They control the elements and can use supernatural powers to manipulate magic and life.",
+        "Archers are specialized in distance fighting. They use physical power combined with the power of the elements.",
+        "Animals live in harmony with nature and can enjoy its powers. They have great power over life and are incredibly agile.",
+        "Thieves are the fastest in the whole realm. They brutally attack any enemy that crosses their way, looking for power and wealth."
+    ]
+}

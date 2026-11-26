@@ -31,7 +31,7 @@ import utilities.Util;
 
 public abstract class Opening
 {
-    private static List<GameButton> buttons = new ArrayList<>() ;
+    private static List<GameTextButton> buttons = new ArrayList<>() ;
     private static List<List<GameButton>> buttonsInStep = new ArrayList<>() ;
     private static List<GameButton> languageButtons = new ArrayList<>() ;
     private static List<LoadingSlot> loadSlots = new ArrayList<>() ;
@@ -42,6 +42,10 @@ public abstract class Opening
     private static boolean animationHasFinished = false ;
     private static boolean newGame = true ;
     private static boolean isOver = false ;
+    private static String[] btNames ;
+    private static String[] imgNames ;
+    private static List<JSONObject> loadedTexts = new ArrayList<>() ;
+    private static List<String> loadedLanguages = new ArrayList<>() ;
     
     private static String chosenName ;
     private static double difficultLevel ;
@@ -64,8 +68,15 @@ public abstract class Opening
 	static
 	{
 		// LoadingEnfeite = ImageLoader.loadImage("\\Opening\\" + "LoadingEnfeite.png") ;
-		ButtonFunction portAction = () -> { } ; // TODO switch language
-		ButtonFunction enAction = () -> { } ;
+        
+		Screen screen = Screen.getMe() ;
+        updateLanguage("portugues") ;
+        ButtonFunction portAction = () -> { updateLanguage("portugues") ;} ;
+		ButtonFunction enAction = () -> { updateLanguage("english") ;} ;
+		GameButton portButton = new GameIconButton(screen.pos(0.85, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "Port.png"), ImageLoader.loadImage(Path.OPENING_IMG + "PortSelected.png"), portAction) ;
+		GameButton enButton = new GameIconButton(screen.pos(0.95, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "En.png"), ImageLoader.loadImage(Path.OPENING_IMG + "EnSelected.png"), enAction) ;
+		languageButtons = List.of(portButton, enButton) ;
+
 		ButtonFunction newGameAction = () -> {advanceStep() ;} ;
 		ButtonFunction loadGameAction = () -> { switchToLoadGameScreen() ;} ;
 		ButtonFunction confirmNameAction = () -> {chosenName = liveInput.getText() ; advanceStep() ;} ;
@@ -79,18 +90,7 @@ public abstract class Opening
 		ButtonFunction archerAction = () -> { chosenJob = 2 ; advanceStep() ;} ;
 		ButtonFunction animalAction = () -> { chosenJob = 3 ; advanceStep() ;} ;
 		ButtonFunction thiefAction = () -> { chosenJob = 4 ; advanceStep() ;} ;
-		
-		Screen screen = Screen.getMe() ;
-		GameButton portButton = new GameIconButton(screen.pos(0.85, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "Port.png"), ImageLoader.loadImage(Path.OPENING_IMG + "PortSelected.png"), portAction) ;
-		GameButton enButton = new GameIconButton(screen.pos(0.95, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "En.png"), ImageLoader.loadImage(Path.OPENING_IMG + "EnSelected.png"), enAction) ;
-		languageButtons = List.of(portButton, enButton) ;
 
-		String[] btNames = new String[] {
-				"New Game", "Load Game",
-				"Confirm name",
-				"Male", "Female",
-				"Easy", "Medium", "Hard",
-				"Knight", "Mage", "Archer", "Animal", "Thief"} ;
 		Point[] btPos = new Point[] {
 				screen.pos(0.4, 0.3), screen.pos(0.6, 0.3),
 				screen.pos(0.51, 0.45), 
@@ -103,14 +103,21 @@ public abstract class Opening
 				maleAction, femaleAction,
 				easyAction, mediumAction, hardAction,
 				knightAction, mageAction, archerAction, animalAction, thiefAction} ;
+
+        imgNames = new String[] {
+                "New Game", "Load Game",
+                "Confirm name",
+                "Male", "Female",
+                "Easy", "Medium", "Hard",
+                "Knight", "Mage", "Archer", "Animal", "Thief"} ;
 		for (int i = 0 ; i <= btNames.length - 1; i += 1)
 		{
-			Image btImage = ImageLoader.loadImage(Path.OPENING_IMG + btNames[i] + ".png") ;
-			Image btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + btNames[i] + " Selected.png") ;
-			if (btImage == null) { btImage = ImageLoader.loadImage("ButtonGeneral.png") ;}
-			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + btNames[i] + " Selected.png") ;}
-			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage("ButtonGeneralSelected.png") ;}
-			GameButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btAction[i]) ;
+			Image btImage = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + ".png") ;
+			Image btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + " Selected.png") ;
+			if (btImage == null) { btImage = ImageLoader.loadImage("generalButton.png") ;}
+			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + " Selected.png") ;}
+			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage("generalButtonSelected.png") ;}
+			GameTextButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btAction[i]) ;
 			newButton.deactivate() ;
 			buttons.add(newButton) ;		
 		}
@@ -123,26 +130,32 @@ public abstract class Opening
 
     	buttons.get(0).activateAndSelect() ;	
     	buttons.get(1).activate() ;
-    	
-    	stepMessage = new String[] {"", "Qual o seu nome?", "", "", "", ""} ;
-    	// jobDescriptionEn = new String[]
-		// {
-		// 	"Knights are powerful melee warriors. They have great attack, power and vitality and are the strongest warriors in the realm.",
-		//     "Mages have the greatest magical power. They control the elements and can use supernatural powers to manipulate magic and life.",
-		//     "Archers are specialized in distance fighting. They use physical power combined with the power of the elements.",
-		//     "Animals live in harmony with nature and can enjoy its powers. They have great power over life and are incredibly agile.",
-		//     "Thieves are the fastest in the whole realm. They brutally attack any enemy that crosses their way, looking for power and wealth."	
-		// };
-    	jobDescription = new String[]
-		{
-			"Cavaleiros são poderosos guerreiros corpo-a-corpo. Eles tem grande ataque, poder e vitalidade e são os guerreiros mais fortes do reino.",
-		    "Magos tem o maior poder mágico. Eles controlam os elementos e podem usar poderes sobrenaturais para manipular a magia e a vida.",
-		    "Arqueiros são guerreiros especializados em luta à distância. Eles usam poder físico combinado com o poder dos elementos.",
-		    "Animais vivem em harmonia com a natureza e podem usufruir dos seus poderes. Eles tem grande poder sobre a vida e incrível agilidade.",
-		    "Ladrões são os mais ágeis em todo o reino. Eles atacam cruelmente qualquer inimigo que cruze o seu caminho buscando poder e riqueza."	
-		};
-
 	}
+
+    @SuppressWarnings("unchecked")
+    private static void updateLanguage(String language)
+    {
+        JSONObject openingText ;
+        if (!loadedLanguages.contains(language))
+        {
+            openingText = Util.readJsonObject("dados/" + language + "/OpeningText.json") ;
+            loadedLanguages.add(language) ;
+            loadedTexts.add(openingText) ;
+        }
+        else
+        {
+            openingText = loadedTexts.get(loadedLanguages.indexOf(language)) ;
+        }
+
+        jobDescription = ((List<String>) openingText.get("jobDescription")).toArray(new String[0]) ;
+		btNames = ((List<String>) openingText.get("buttonNames")).toArray(new String[0]) ;
+    	stepMessage = ((List<String>) openingText.get("stepMessage")).toArray(new String[0]) ;
+
+        for (int i = 0 ; i <= buttons.size() - 1 ; i += 1)
+        {
+            buttons.get(i).setText(btNames[i]) ;
+        }
+    }
 
 	public static Player getChosenPlayer() { return new Player(chosenName, chosenSex, chosenJob) ;}
 	public static double getChosenDifficultLevel() { return difficultLevel ;}
