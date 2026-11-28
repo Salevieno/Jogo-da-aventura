@@ -11,7 +11,6 @@ import liveBeings.Pet;
 import liveBeings.Player;
 import main.Elements;
 import main.Log;
-import spells.Spell;
 import utilities.Util;
 
 public abstract class Battle 
@@ -169,32 +168,26 @@ public abstract class Battle
 
 	public static void finishBattle(Player player, Pet pet, Creature creature)
 	{
-		for (Spell spell : player.getSpells())
-		{
-			spell.getDurationCounter().reset() ;
-		}
+        player.resetSpellsDurationTimer() ;
 	
 		if (!creature.isAlive())
 		{
+			player.resetAction() ;
+			player.resetBattleAction() ;
+			player.leaveBattle() ;
 			if (player.isAlive())
 			{
 				player.win(creature, true) ;
 			}
-			player.resetAction() ;
-			player.resetBattleAction() ;
-			player.leaveBattle() ;
-			if (pet != null)
+			if (pet != null && pet.isAlive())
 			{
-				if (pet.isAlive())
-				{
-					pet.win(creature) ;
-				}
+				pet.win(creature) ;
 			}
-			
-			return ;
 		}
-		
-		creature.leaveBattle() ;
-		player.leaveBattle() ;
+        else
+        {
+            creature.leaveBattle() ;
+            player.leaveBattle() ;
+        }
 	}
 }

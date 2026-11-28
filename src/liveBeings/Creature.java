@@ -90,8 +90,11 @@ public class Creature extends LiveBeing
 	public void leaveBattle()
 	{
 		setState(LiveBeingStates.idle) ;
-		PA.getLife().setToMaximum() ;
-		PA.getMp().setToMaximum() ;
+        if (isAlive())
+        {
+            PA.getLife().setToMaximum() ;
+            PA.getMp().setToMaximum() ;
+        }
 	}
 	
 	public Item getRandomElemFromBag()
@@ -197,6 +200,11 @@ public class Creature extends LiveBeing
         deactivateDefWhenNeeded() ;
 		takeBloodAndPoisonDamage() ;
 		act(Game.getPlayer().getPosAsDouble(), Game.getPlayer().getMap(), dt) ;
+
+        if (!isAlive())
+        {
+            dies() ;
+        }
     }
 	public void act(Point2D.Double playerPosAsDouble, GameMap playerMap, double dt)
 	{

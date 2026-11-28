@@ -32,8 +32,8 @@ public class Spell
 	private int level ;
 	private int mpCost ;
 	private boolean isActive ;
-	private GameTimer cooldownCounter ;
-	private GameTimer effectCounter ;
+	private GameTimer cooldownTimer ;
+	private GameTimer durationTimer ;
 
 	private final Image image ;
 	private final int maxLevel ;
@@ -70,8 +70,8 @@ public class Spell
 		this.attMods = attMods ;
 		this.atkMod = new AttackModifiers() ;
 		this.isActive = false;
-		this.cooldownCounter = new GameTimer(cooldown / 80.0) ;
-		this.effectCounter = new GameTimer(duration / 1.0) ;
+		this.cooldownTimer = new GameTimer(cooldown / 80.0) ; // TODO corrigir
+		this.durationTimer = new GameTimer(duration / 1.0) ;
 		this.elem = elem;
 		this.effect = info;
 		this.description = description;
@@ -101,8 +101,8 @@ public class Spell
         this.attMods = spell.getAttMods() ;
 		this.atkMod = new AttackModifiers(spell.atkMod.getAtkMod(), spell.atkMod.getDefMod(), spell.atkMod.getDexMod(), spell.atkMod.getAgiMod(), spell.atkMod.getAtkCritMod(), spell.atkMod.getDefCritMod(), spell.atkMod.getStunMod(), spell.atkMod.getBlockMod(), spell.atkMod.getBloodMod(), spell.atkMod.getPoisonMod(), spell.atkMod.getSilenceMod()) ;
 		this.isActive = false;
-		this.cooldownCounter = new GameTimer(spell.cooldownCounter.getDuration()) ;
-		this.effectCounter = new GameTimer(spell.effectCounter.getDuration()) ;
+		this.cooldownTimer = new GameTimer(spell.cooldownTimer.getDuration()) ;
+		this.durationTimer = new GameTimer(spell.durationTimer.getDuration()) ;
 		this.elem = spell.elem;
 		this.effect = spell.effect;
 		this.description = spell.description;
@@ -130,8 +130,8 @@ public class Spell
 		getAttMod(Attributes.silence).getValueIncrease()
 	} ;}
 	public Elements getElem() {return elem ;}
-	public GameTimer getCooldownCounter() {return cooldownCounter ;}
-	public GameTimer getDurationCounter() {return effectCounter ;}
+	public GameTimer getCooldownTimer() {return cooldownTimer ;}
+	public GameTimer getDurationTimer() {return durationTimer ;}
 	public String getEffect() {return effect ;}
 	public String getDescription() {return description ;}
 
@@ -139,12 +139,13 @@ public class Spell
 	private void setDescription(String description) {this.description = description ;}
 	private void setEffect(String effect) {this.effect = effect ;}
 
-	public boolean isReady() { return cooldownCounter.hasFinished() ;}
+	public boolean isReady() { return cooldownTimer.hasFinished() ;}
 	public boolean isActive() { return isActive ;}
 	public boolean isMaxed() { return level == maxLevel ;}
 	public boolean isUsable() { return !type.equals(SpellTypes.passive) && !type.equals(SpellTypes.auto) && 0 < level ;}
-	public void activate() {isActive = true ; effectCounter.start() ;}
-	public void deactivate() {isActive = false ; effectCounter.stop() ; effectCounter.reset() ;}
+	public void activate() {isActive = true ; durationTimer.start() ;}
+	public void deactivate() {isActive = false ; durationTimer.stop() ; durationTimer.reset() ;}
+    public void resetDurationTimer() { durationTimer.reset() ;}
 	
 	public void incLevel(int increment)
 	{
@@ -177,7 +178,7 @@ public class Spell
 
     public void deactivateWhenDone()
     {
-        if (this.getDurationCounter().getDuration() <= 0 || !this.getDurationCounter().hasFinished()) { return ;}
+        if (this.getDurationTimer().getDuration() <= 0 || !this.getDurationTimer().hasFinished()) { return ;}
 			
         // if (spellUser instanceof Player && job == 3 && this.getId() == 114 &&
         //     10 <= Game.getPet().getAlchBuffId() && Game.getPet().getAlchBuffId() <= 12)
@@ -188,7 +189,7 @@ public class Spell
         
         this.removeBuffs() ;
         this.removeNerfs() ;
-        this.getDurationCounter().reset() ;
+        this.getDurationTimer().reset() ;
         this.deactivate() ;
     }
 	
@@ -197,7 +198,7 @@ public class Spell
 		if (buffID < 0 || Buff.getAllBuffs().size() <= buffID) { return ;}
         if (isActive)
         {
-            effectCounter.start() ;
+            durationTimer.start() ;
             return ;
         }
 
@@ -210,7 +211,7 @@ public class Spell
 
         if (isActive)
         {
-            effectCounter.start() ;
+            durationTimer.start() ;
             return ;
         }
 
@@ -335,8 +336,8 @@ public class Spell
 		content.put("level", level);
 		content.put("mpCost", mpCost);
 		content.put("isActive", isActive);
-		content.put("cooldownCounter", cooldownCounter.toJson());
-		content.put("effectCounter", effectCounter.toJson());
+		content.put("cooldownCounter", cooldownTimer.toJson());
+		content.put("effectCounter", durationTimer.toJson());
 		return content;
 	}
 
@@ -355,8 +356,8 @@ public class Spell
 		spell.level = level;
 		spell.isActive = isActive;
 		spell.mpCost = mpCost ;
-		spell.cooldownCounter = cooldownCounter;
-		spell.effectCounter = effectCounter;
+		spell.cooldownTimer = cooldownCounter;
+		spell.durationTimer = effectCounter;
 		return spell;
 	}
 

@@ -247,6 +247,11 @@ public class Pet extends LiveBeing
 		{
 			levelUp();
 		}
+
+        if (!isAlive())
+        {
+            dies() ;
+        }
     }
 
 	public void act(Player player, double dt)

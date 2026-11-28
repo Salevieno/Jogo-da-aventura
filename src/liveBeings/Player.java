@@ -1169,6 +1169,8 @@ public class Player extends LiveBeing
 		meetWithNPCs(mousePos) ;
 	}
 
+    public void resetSpellsDurationTimer() { spells.forEach(Spell::resetDurationTimer) ;}
+
 	public void useAutoSpell(boolean activate, Spell spell)
 	{
 		if (!spell.getType().equals(SpellTypes.auto)) { return ;}

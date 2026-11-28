@@ -50,10 +50,10 @@ public abstract class SpellsBar
 	private static void displayCooldown(Point slotCenter, Spell spell)
 	{
 
-		if (spell.getCooldownCounter().hasFinished()) { return ;}
+		if (spell.getCooldownTimer().hasFinished()) { return ;}
 		
 		Dimension imgSize = Util.getSize(COOLDOWN_IMAGE) ;
-		Scale scale = new Scale(1, 1 - spell.getCooldownCounter().rate()) ;
+		Scale scale = new Scale(1, 1 - spell.getCooldownTimer().rate()) ;
 		Point imgPos = new Point(slotCenter.x - imgSize.width / 2, slotCenter.y + imgSize.height / 2);
 		GamePanel.getDP().drawImage(COOLDOWN_IMAGE, imgPos, scale, Align.bottomLeft, 0.5) ;
 	

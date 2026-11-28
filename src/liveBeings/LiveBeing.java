@@ -575,14 +575,14 @@ public abstract class LiveBeing implements Drawable
 		mpCounter.start() ;
 		satiationCounter.start() ;
 		if (this instanceof Player) { thirstCounter.start() ;}
-		spells.forEach(spell -> spell.getCooldownCounter().start()) ;
+		spells.forEach(spell -> spell.getCooldownTimer().start()) ;
 	}
 	
 	public void activateSpellCounters()
 	{
 		for (Spell spell : spells)
 		{
-			if (spell.getDurationCounter().getDuration() <= 0 || !spell.getDurationCounter().hasFinished()) { continue ;}
+			if (spell.getDurationTimer().getDuration() <= 0 || !spell.getDurationTimer().hasFinished()) { continue ;}
 			
 			if (this instanceof Player && job == 3 && spell.getId() == 114 &&
 			    10 <= Game.getPet().getAlchBuffId() && Game.getPet().getAlchBuffId() <= 12)
@@ -591,7 +591,7 @@ public abstract class LiveBeing implements Drawable
                 Game.getPet().setAlchBuffId(-1) ;
             }
 			
-			spell.getDurationCounter().reset() ;
+			spell.getDurationTimer().reset() ;
 			spell.removeBuffs() ;
 			spell.removeNerfs() ;
 			spell.deactivate() ;
@@ -631,12 +631,12 @@ public abstract class LiveBeing implements Drawable
 			{
                 if (0 < PA.getThirst().getTotalValue())
                 {
-                    incPersonalAttribute(PA.getThirst(), -10, false) ;
+                    incPersonalAttribute(PA.getThirst(), -1, false) ;
                 }
 				thirstCounter.start() ;
 				if (PA.getThirst().getCurrentValue() == 0)
 				{
-					takeDamage(10) ;
+					takeDamage(1) ;
 				}
 			}
 		}
@@ -879,7 +879,7 @@ public abstract class LiveBeing implements Drawable
 		if (receiver == null) { Log.warn(name + " tentando usar magia em ninguém") ;}
 
 		Log.debug("using spell: " + spell.getName()) ;
-		spell.getCooldownCounter().start() ;
+		spell.getCooldownTimer().start() ;
         PA.getMp().decTotalValue(spell.getMpCost()) ;
 
 		BufferedTextAnimation.start(new Point((int) pos.x, (int) (pos.y - size.height - 10)), spell.getName(), Palette.colors[5]) ;
