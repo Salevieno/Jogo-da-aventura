@@ -55,7 +55,7 @@ public class Sky
 	protected Sky (int width)
 	{
 		size = new Dimension(width - 60, HEIGHT) ;
-		int paddingBot = HEIGHT * 1 / 7 ;
+		int paddingBot = CLOUD_IMAGE1.getHeight(null) + 10 ;
     	clouds = new ArrayList<>() ;
 		for (int c = 0 ; c <= 5 - 1 ; c += 1)
 		{
@@ -105,7 +105,7 @@ public class Sky
 	
 	private static boolean passedScreen(double x) { return Screen.getMe().mapSize().width <= x ;}
 	
-	private static boolean isDay() { return (0.25 <= Game.dayTimeRate() & Game.dayTimeRate() <= 0.75) ;}
+	private static boolean isDay() { return (0.25 <= Game.dayTimeRate() && Game.dayTimeRate() <= 0.75) ;}
 	
 	public void update(double dt)
 	{

@@ -46,7 +46,7 @@ public abstract class NPC implements Interactable
     protected final Map<NPCMenu, List<GameTextButton>> menuButtons ;
 	protected int currentMenuID ;
 	protected int selOption ;
-	protected GameWindow window ; // TODO passar window para o  player. Como fazer para a criação de NPCs não depender do player?
+	protected GameWindow window ;
 	private Hitbox hitbox ;
 	private boolean isInteracting ;
 	

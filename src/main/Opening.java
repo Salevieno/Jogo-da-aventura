@@ -117,7 +117,7 @@ public abstract class Opening
 			Image btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + " Selected.png") ;
 			if (btImage == null) { btImage = ImageLoader.loadImage("generalButton.png") ;}
 			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage("generalButtonSelected.png") ;}
-			GameTextButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btImage, btImageSelected, btAction[i], null) ;
+			GameTextButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btAction[i]) ;
 			newButton.deactivate() ;
 			buttons.add(newButton) ;		
 		}
@@ -297,10 +297,10 @@ public abstract class Opening
 
     private static void displayStepMessage()
     {
-		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -1, 0), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
-		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -2, 1), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
-		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -3, 2), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
-		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -4, 3), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, 1, 0), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, 2, 1), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, 3, 2), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, 4, 3), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
 		GamePanel.getDP().drawText(stepMessagePos, Align.center, stepMessage[step], LARGE_FONT, Palette.colors[10]) ;
     }
 

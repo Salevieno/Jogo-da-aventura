@@ -178,7 +178,7 @@ public class GameTextButton extends GameButton
 		Image imageDisplayed = isSelected ? selectedImage : image ;
 		
 		if (imageDisplayed == null || !isActive)
-		{System.out.println("displaying std text button");
+		{
             displayStdTextButton() ;
 		}
         else
