@@ -1,7 +1,7 @@
 {
     "stepMessage":
     [
-        "", "Qual o seu nome?", "", "", "", ""
+        "Bem vindo ao Jogo da Aventura", "Qual o seu nome?", "Qual o seu sexo?", "Escolha o nível de dificuldade", "Escolha a sua profissão", "Sua aventura começa agora!"
     ],
     "buttonNames":
     [

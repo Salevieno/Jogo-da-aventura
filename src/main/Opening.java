@@ -1,6 +1,5 @@
 package main;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.Point;
@@ -36,6 +35,7 @@ public abstract class Opening
     private static List<GameButton> languageButtons = new ArrayList<>() ;
     private static List<LoadingSlot> loadSlots = new ArrayList<>() ;
     private static String[] stepMessage ;
+    private static Point stepMessagePos = Screen.getMe().pos(0.5, 0.1) ;
     private static String[] jobDescription ;
     private static int step = 0;
     private static boolean hasStarted = false ;
@@ -51,9 +51,10 @@ public abstract class Opening
     private static double difficultLevel ;
     private static String chosenSex ;
     private static int chosenJob ;
-	private static LiveInput liveInput = new LiveInput() ;
+	private static LiveInput liveInput = new LiveInput(Screen.getMe().pos(0.34, 0.36)) ;
 
     private static final Font FONT = new Font(Game.getMainFontName(), Font.BOLD, 16) ;
+    private static final Font LARGE_FONT = new Font(Game.getMainFontName(), Font.BOLD, 32) ;
 
 	private static final SpriteAnimation OPENING_ANI = new SpriteAnimation(Path.OPENING_IMG + "OpeningAnimation.png", new Point(), Align.topLeft, false, 35, 0.06) ;
 	
@@ -73,8 +74,8 @@ public abstract class Opening
         updateLanguage("portugues") ;
         ButtonFunction portAction = () -> { updateLanguage("portugues") ;} ;
 		ButtonFunction enAction = () -> { updateLanguage("english") ;} ;
-		GameButton portButton = new GameIconButton(screen.pos(0.85, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "Port.png"), ImageLoader.loadImage(Path.OPENING_IMG + "PortSelected.png"), portAction) ;
-		GameButton enButton = new GameIconButton(screen.pos(0.95, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "En.png"), ImageLoader.loadImage(Path.OPENING_IMG + "EnSelected.png"), enAction) ;
+		GameButton portButton = new GameIconButton(screen.pos(0.9, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "Port.png"), ImageLoader.loadImage(Path.OPENING_IMG + "PortSelected.png"), portAction) ;
+		GameButton enButton = new GameIconButton(screen.pos(0.96, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "En.png"), ImageLoader.loadImage(Path.OPENING_IMG + "EnSelected.png"), enAction) ;
 		languageButtons = List.of(portButton, enButton) ;
 
 		ButtonFunction newGameAction = () -> {advanceStep() ;} ;
@@ -115,9 +116,8 @@ public abstract class Opening
 			Image btImage = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + ".png") ;
 			Image btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + " Selected.png") ;
 			if (btImage == null) { btImage = ImageLoader.loadImage("generalButton.png") ;}
-			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage(Path.OPENING_IMG + imgNames[i] + " Selected.png") ;}
 			if (btImageSelected == null) { btImageSelected = ImageLoader.loadImage("generalButtonSelected.png") ;}
-			GameTextButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btAction[i]) ;
+			GameTextButton newButton = new GameTextButton(btPos[i], Align.center, btNames[i], btNames[i], btImage, btImageSelected, btAction[i], null) ;
 			newButton.deactivate() ;
 			buttons.add(newButton) ;		
 		}
@@ -159,7 +159,6 @@ public abstract class Opening
 
 	public static Player getChosenPlayer() { return new Player(chosenName, chosenSex, chosenJob) ;}
 	public static double getChosenDifficultLevel() { return difficultLevel ;}
-	public static SpriteAnimation getOpeningGif() { return OPENING_ANI ;}
 
 	private static void switchToLoadGameScreen()
 	{		
@@ -266,9 +265,6 @@ public abstract class Opening
 	
 	public static void display(String action, Point mousePos)
 	{
-		Point textPos = Screen.getMe().pos(0.5, 0.3) ;
-		Color textColor = Palette.colors[0] ;
-		
 		GamePanel.getDP().drawImage(BACKGROUND_IMAGE, new Point(0, 0), 0, Scale.unit, Align.topLeft) ;
 
 		for (GameButton button : languageButtons)
@@ -287,7 +283,7 @@ public abstract class Opening
 		
 		if (step == 1)
 		{
-			liveInput.displayTypingField(Screen.getMe().pos(0.34, 0.36), false) ;
+			liveInput.display() ;
 		}
 		if (step == 4)
 		{
@@ -295,8 +291,18 @@ public abstract class Opening
 		}
 		
 		if (stepMessage.length - 1 <= step) { return ;}
-		GamePanel.getDP().drawText(textPos, Align.center, stepMessage[step], FONT, textColor) ;
+
+        displayStepMessage() ;
 	}
+
+    private static void displayStepMessage()
+    {
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -1, 0), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -2, 1), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -3, 2), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(Util.translate(stepMessagePos, -4, 3), Align.center, stepMessage[step], LARGE_FONT, Palette.colors[9]) ;
+		GamePanel.getDP().drawText(stepMessagePos, Align.center, stepMessage[step], LARGE_FONT, Palette.colors[10]) ;
+    }
 
 	public static void run(Player player, Point mousePos)
 	{
@@ -342,7 +348,6 @@ public abstract class Opening
 			}
 			Game.setState(GameStates.loading) ;
 		}
-
 	}
 	
 	public static boolean isNewGame() { return newGame ;}

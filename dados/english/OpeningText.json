@@ -4,8 +4,8 @@
         "Welcome to the game of adventure!",
         "What is your name?",
         "Are you a boy or a girl?",
-        "Choose your difficulty level.",
-        "Choose your job.",
+        "Choose your difficulty level",
+        "Choose your job",
         "Your adventure begins now!"
     ],
     "buttonNames":

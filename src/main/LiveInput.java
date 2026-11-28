@@ -1,16 +1,26 @@
 package main;
 
-import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.Point;
 
 import graphics.Align;
+import graphics.Scale;
 import utilities.Util;
 
 public class LiveInput
 {
+    private Point centerLeftPos ;
+    private Point textPos ;
 	private String text = "" ;
 	private Font font = new Font(Game.getMainFontName(), Font.BOLD, 10) ;
+    private static Image image = ImageLoader.loadImage(Path.UI_IMG + "LiveInput.png") ;
+
+    public LiveInput(Point centerLeftPos)
+    {
+        this.centerLeftPos = centerLeftPos ;
+        this.textPos = Util.translate(centerLeftPos, 20, 0) ;
+    }
 	
 	public String getText() { return text ;}
 	
@@ -22,7 +32,8 @@ public class LiveInput
 	
 	public void receiveInput(String action)
 	{
-		if (action.equals("Enter")) { return ;}
+        if (action == null) { return ;}
+		if (action.equals("Enter") || action.equals("LeftClick") || action.equals("MouseRightClick")) { return ;}
 
 		Character newChar = action.toCharArray()[0] ;
 		if (action.equals("Backspace"))
@@ -37,16 +48,14 @@ public class LiveInput
 		addChar(newChar) ;
 	}
 	
-	public void displayTypingField(Point pos, boolean showBackground)
+	public void display()
 	{
+		int offsetX = GamePanel.calcTextSize(text, font).width + 2 ;
+        Point lineTop = Util.translate(textPos, offsetX, -font.getSize() / 2) ;
+        Point lineBottom = Util.translate(textPos, offsetX, font.getSize() / 2) ;
 
-		if (showBackground)
-		{
-			GamePanel.getDP().drawRoundRect(pos, Align.centerLeft, new Dimension(150, 20), 1, Palette.colors[3], Palette.colors[0], true) ;
-		}
-		int offsetX = (int) (7.3 * text.length()) ;
-		GamePanel.getDP().drawLine(Util.translate(pos, 20 + offsetX, 5), Util.translate(pos, 20 + offsetX, -5), 2, Palette.colors[0]) ;
-		GamePanel.getDP().drawText(Util.translate(pos, 20, 0), Align.centerLeft, text, font, Palette.colors[0]) ;
-	
+        GamePanel.getDP().drawImage(image, centerLeftPos, 0, Scale.unit, Align.centerLeft) ;
+		GamePanel.getDP().drawText(textPos, Align.centerLeft, text, font, Palette.colors[0]) ;
+		GamePanel.getDP().drawLine(lineBottom, lineTop, 2, Palette.colors[0]) ;
 	}
 }

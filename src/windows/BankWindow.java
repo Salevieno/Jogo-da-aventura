@@ -52,7 +52,7 @@ public class BankWindow extends GameWindow
 		this.investedAmount = 0 ;
 		this.hasInvestement = false ;
 		this.investmentCounter = new GameTimer(50) ;
-		this.liveInput = new LiveInput() ;
+		this.liveInput = new LiveInput(inputPos) ;
 	}
 
 
@@ -83,7 +83,7 @@ public class BankWindow extends GameWindow
 		{
 			readValue(player.getCurrentAction()) ;
 		}
-		if (player.getCurrentAction().equals("Enter") & !liveInput.getText().isEmpty())
+		if (player.getCurrentAction().equals("Enter") && !liveInput.getText().isEmpty())
 		{
 			amountTyped = Integer.parseInt(liveInput.getText()) ;
 			liveInput.clearText() ;
@@ -149,11 +149,9 @@ public class BankWindow extends GameWindow
 	
 	public void readValue(String action)
 	{
-		
-		if (!Util.isNumeric(action) & !action.equals("Backspace")) { return ;}
+		if (!Util.isNumeric(action) && !action.equals("Backspace")) { return ;}
 
-		liveInput.receiveInput(action) ;
-		
+		liveInput.receiveInput(action) ;		
 	}
 	
 	private void drawInvestmentTimer(Point pos, double timeRate)
@@ -187,7 +185,7 @@ public class BankWindow extends GameWindow
 		if (!isReadingInput()) { return ;}
 
 		GamePanel.getDP().drawText(inputMessagePos, Align.centerLeft, "Amount for " + mode, STD_FONT, textColor) ;
-		liveInput.displayTypingField(inputPos, true) ;
+		liveInput.display() ;
 		GamePanel.getDP().drawImage(SharedImages.getCoinImg(), Util.translate(inputPos, 5, 0), Align.centerLeft) ;
 	}
 
