@@ -176,7 +176,6 @@ public abstract class Battle
 	
 		if (!creature.isAlive())
 		{
-			creature.dies() ;
 			if (player.isAlive())
 			{
 				player.win(creature, true) ;
@@ -197,10 +196,5 @@ public abstract class Battle
 		
 		creature.leaveBattle() ;
 		player.leaveBattle() ;
-		player.dies() ;
-		if (pet != null)
-		{
-			pet.dies() ;
-		}
 	}
 }

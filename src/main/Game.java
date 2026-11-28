@@ -16,7 +16,6 @@ import java.util.Map;
 import UI.GameButton;
 import UI.GameTextButton;
 import animations.Animation;
-import battle.Battle;
 import components.Projectiles;
 import graphics.Align;
 import graphics2.Draw;
@@ -99,7 +98,7 @@ public class Game
 		this.settings = new Settings(true, true, false, 1, 0) ;
 		this.difficultLevel = 0.7;
 		this.saveSlotInUse = -1;
-		this.state = GameStates.opening;
+		this.state = GameStates.loading;
 		this.dayTimer = new GameTimer(DAY_DURATION);
 		this.dt = System.nanoTime() ;
 	}
@@ -208,7 +207,7 @@ public class Game
 		{
 			dayTimer.restart();
 		}
-        Spell.getAllActiveInstances().forEach(spell -> spell.deactivateWhenDone()) ;
+        Spell.deactivateActiveInstancesWhenDone() ;
 
 		player.applyCounterActions();
 
@@ -227,49 +226,6 @@ public class Game
 		fm.activateCollectiblesCounter();
 	}
 
-	private void creaturesAct(double dt)
-	{
-		List<Creature> creaturesInMap = ((FieldMap) player.getMap()).getCreatures();
-		for (Creature creature : creaturesInMap)
-		{
-			creature.deactivateDefWhenNeeded() ;
-			creature.takeBloodAndPoisonDamage() ;
-			creature.act(player.getPosAsDouble(), player.getMap(), dt) ;
-		}
-	}
-
-	private void petActs(double dt)
-	{
-		if (!pet.isAlive()) { return ;}
-
-        pet.deactivateDefWhenNeeded() ;
-		pet.takeBloodAndPoisonDamage();
-		pet.updateCombo();
-		pet.think(player.isFighting(), player.getPosAsDouble());
-		pet.act(player, dt);
-	}
-
-	private void playerActs(double dt)
-	{
-        player.deactivateDefWhenNeeded() ;
-		player.takeBloodAndPoisonDamage();
-		player.updateBloodAndPoisonStatistics();
-		if (player.canAct() && player.hasActed())
-		{
-			player.act(pet, GamePanel.getMousePos());
-		}
-
-		player.doCurrentAction();
-		player.applyAdjacentGroundEffect();
-		player.finishStatus();
-
-		if (player.isMoving() && !player.isCollecting())
-		{
-			player.move(pet, dt);
-		}
-		player.updateCombo() ;
-	}
-
 	private void run(double dt)
 	{
 		if (Math.pow(10, 1) <= dt) { return ;}
@@ -285,60 +241,21 @@ public class Game
 
 		if (player.getMap().isField())
 		{
-			creaturesAct(dt);
+            List<Creature> creaturesInMap = ((FieldMap) player.getMap()).getCreatures();
+            creaturesInMap.forEach(creature -> creature.update(dt)) ;
 			shouldRepaint = true;
 		}
 
-		if (pet != null && pet.isAlive())
+        player.update(dt) ;
+
+		if (pet != null)
 		{
-			petActs(dt);
-		}
-
-		playerActs(dt);
-        player.updateFocusWindow(pet, GamePanel.getMousePos()) ;
-
-		player.checkMeet(GamePanel.getMousePos());
-
-		if (player.isFighting() && player.getOpponent() != null)
-		{
-			if (Battle.isOver(player, pet, player.getOpponent()))
-			{
-				Battle.finishBattle(player, pet, player.getOpponent());
-			}
-		}
-
-		if (player.getMap().isField())
-		{
-			player.setClosestCreature(player.closestCreatureInRange());
-		}
-        player.gainExp() ;
-
-		if (player.shouldLevelUP())
-		{
-			player.levelUp();
-		}
-
-		if (pet != null && pet.shouldLevelUP())
-		{
-			pet.levelUp();
-		}
-
-		if (player.isInContactWithNPC() && player.getNPCInContact().isInteracting())
-		{
-			player.getNPCInContact().navigate(player.getCurrentAction()) ;
+            pet.update(dt) ;
 		}
 
 		Projectiles.updateAll(player, pet);
 
-		if (player.getJob() == 3)
-		{
-			player.useAutoSpell(true, player.getSpells().get(12));
-		}
-
-		player.resetAction();
-
 		SpriteAnimation.updateActive();
-
 	}
 
 	private void draw()

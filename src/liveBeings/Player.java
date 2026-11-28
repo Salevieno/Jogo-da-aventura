@@ -917,6 +917,68 @@ public class Player extends LiveBeing
 		Log.debug("=======================================================\n") ;
 	}
 
+    public void update(double dt)
+    {
+		if (map.isField())
+		{
+			setClosestCreature(closestCreatureInRange());
+		}
+
+        deactivateDefWhenNeeded() ;
+		takeBloodAndPoisonDamage();
+		updateBloodAndPoisonStatistics();
+		if (canAct() && hasActed())
+		{
+			act(Game.getPet(), GamePanel.getMousePos());
+		}
+
+		doCurrentAction();
+		applyAdjacentGroundEffect();
+		finishStatus();
+
+		if (isMoving() && !isCollecting())
+		{
+			move(Game.getPet(), dt);
+		}
+		updateCombo() ;
+
+        updateFocusWindow(Game.getPet(), GamePanel.getMousePos()) ;
+
+		checkMeet(GamePanel.getMousePos());
+
+		if (isFighting() && opponent != null)
+		{
+			if (Battle.isOver(this, Game.getPet(), opponent))
+			{
+				Battle.finishBattle(this, Game.getPet(), opponent) ;
+			}
+		}
+
+		if (isInContactWithNPC() && npcInContact.isInteracting())
+		{
+			npcInContact.navigate(currentAction) ;
+		}
+
+        gainExp() ;
+
+		if (shouldLevelUP())
+		{
+			levelUp() ;
+		}
+
+        if (!isAlive())
+        {
+            dies() ;
+        }
+
+		if (job == 3)
+		{
+			useAutoSpell(true, spells.get(12)) ;
+		}
+
+		resetAction() ;
+    }
+
 	public void act(Pet pet, Point mousePos)
 	{
 		if (currentAction == null) { return ;}

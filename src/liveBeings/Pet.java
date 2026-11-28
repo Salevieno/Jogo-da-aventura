@@ -235,6 +235,20 @@ public class Pet extends LiveBeing
 		Log.debug("=======================================================\n") ;
 	}
 
+    public void update(double dt)
+    {
+        deactivateDefWhenNeeded() ;
+        takeBloodAndPoisonDamage();
+        updateCombo();
+        think(Game.getPlayer().isFighting(), Game.getPlayer().getPosAsDouble());
+        act(Game.getPlayer(), dt);
+
+		if (shouldLevelUP())
+		{
+			levelUp();
+		}
+    }
+
 	public void act(Player player, double dt)
 	{
 		if (isMoving())

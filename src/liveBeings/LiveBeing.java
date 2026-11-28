@@ -264,6 +264,8 @@ public abstract class LiveBeing implements Drawable
 		return new AtkResults(AtkTypes.magical, effect, damage, inflictedStatus) ;
 	}
 
+    public abstract void update(double dt) ;
+
 	public abstract void dies() ;
 
 	public String getName() {return name ;}
@@ -629,12 +631,12 @@ public abstract class LiveBeing implements Drawable
 			{
                 if (0 < PA.getThirst().getTotalValue())
                 {
-                    incPersonalAttribute(PA.getThirst(), -1, false) ;
+                    incPersonalAttribute(PA.getThirst(), -10, false) ;
                 }
 				thirstCounter.start() ;
 				if (PA.getThirst().getCurrentValue() == 0)
 				{
-					takeDamage(1) ;
+					takeDamage(10) ;
 				}
 			}
 		}

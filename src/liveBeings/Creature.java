@@ -192,6 +192,12 @@ public class Creature extends LiveBeing
     public void restartIdleCounter() { idleTimer.restartAtRate(Math.random()) ;}
     public void stopIdleCounter() { idleTimer.stop() ;}
 
+    public void update(double dt)
+    {
+        deactivateDefWhenNeeded() ;
+		takeBloodAndPoisonDamage() ;
+		act(Game.getPlayer().getPosAsDouble(), Game.getPlayer().getMap(), dt) ;
+    }
 	public void act(Point2D.Double playerPosAsDouble, GameMap playerMap, double dt)
 	{
 		switch (state)

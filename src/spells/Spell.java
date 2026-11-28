@@ -4,7 +4,6 @@ import java.awt.Image;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.json.simple.JSONObject;
 
@@ -174,7 +173,7 @@ public class Spell
 		return true ;
 	}
 
-    public static List<Spell> getAllActiveInstances() { return ALL_INSTANCES.stream().filter(Spell::isActive).collect(Collectors.toList()) ;}
+    public static void deactivateActiveInstancesWhenDone() { ALL_INSTANCES.stream().filter(Spell::isActive).forEach(Spell::deactivateWhenDone) ;}
 
     public void deactivateWhenDone()
     {
