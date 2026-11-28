@@ -98,7 +98,7 @@ public abstract class PlayerData
             new BattleAttributes(2, 5, 2, 5, 7, 1, 0.1, 0.0, 1.0, 10),
             new BattleAttributes(3, 3, 3, 3, 18, 3, 0.15, 0.0, 1.0, 30),
             new BattleAttributes(4, 3, 4, 3, 12, 6, 0.12, 0.0, 1.0, 16),
-            new BattleAttributes(300, 2, 3, 2, 150, 8, 0.18, 0.0, 0.75, 10)
+            new BattleAttributes(3, 2, 3, 2, 15, 8, 0.18, 0.0, 0.75, 10)
         ) ;
 
         ATTRIBUTE_INCREASE_ON_LEVEL_UP = List.of(

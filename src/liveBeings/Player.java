@@ -124,6 +124,7 @@ public class Player extends LiveBeing
 	private static final SpriteAnimation TENT_ANI = new SpriteAnimation(Path.PLAYER_IMG + "Tent.png", new Point(), Align.bottomCenter, false, 1, 5) ;
 	private static final SpriteAnimation DIGGING_ANI = new SpriteAnimation(Path.PLAYER_IMG + "DiggingSprite.png", new Point(), Align.center, false, 7, 2/7.0) ;
 	private static final SpriteAnimation FISHING_ANI = new SpriteAnimation(Path.PLAYER_IMG + "FishingSprite.png", new Point(), Align.center, false, 11, 2/11.0) ;
+	protected static final SpriteAnimation LEVEL_UP_ANI = new SpriteAnimation(Path.PLAYER_IMG + "LevelUpSprite.png", new Point(), Align.bottomCenter, false, 45, 0.2) ;
 
 	public static final int[] QTD_SPELLS_PER_JOB = new int[] {14, 15, 15, 14, 14} ;
 	private static final int[] CUM_QTD_SPELLS_PER_JOB = new int[] {0, 34, 69, 104, 138} ;
@@ -975,6 +976,11 @@ public class Player extends LiveBeing
 		{
 			useAutoSpell(true, spells.get(12)) ;
 		}
+        
+        if (LEVEL_UP_ANI.isActive())
+        {
+            LEVEL_UP_ANI.setPos(getPos()) ;
+        }
 
 		resetAction() ;
     }

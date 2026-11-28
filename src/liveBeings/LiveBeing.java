@@ -31,7 +31,6 @@ import battle.Battle;
 import components.Hitbox;
 import graphics.Align;
 import graphics2.Drawable;
-import graphics2.SpriteAnimation;
 import main.Directions;
 import main.Elements;
 import main.Game;
@@ -95,7 +94,6 @@ public abstract class LiveBeing implements Drawable
 	protected static final Clip HIT_SOUND = MusicManager.fileToClip(new File(Path.MUSIC + "16-Hit.wav").getAbsoluteFile()) ;	
 	protected static final String[] BATTLE_KEYS = new String[] {"Y", "U"} ;
 	protected static final List<String> SPELL_KEYS = List.of("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12") ;
-	protected static final SpriteAnimation LEVEL_UP_ANI = new SpriteAnimation(Path.PLAYER_IMG + "LevelUpSprite.png", new Point(), Align.bottomCenter, false, 45, 0.2) ;
 	
 	public LiveBeing(PersonalAttributes PA, BattleAttributes BA, MovingAnimations movingAni, AttributesWindow attWindow)
 	{
@@ -304,10 +302,6 @@ public abstract class LiveBeing implements Drawable
 	{
 		pos = newValue ;
 		hitbox.setCenter(center()) ;
-        if (LEVEL_UP_ANI.isActive())
-        {
-            LEVEL_UP_ANI.setPos(getPos()) ;
-        }
 	}
 
     public boolean canIncreasePersonalAttribute(BasicAttribute att, int value)
