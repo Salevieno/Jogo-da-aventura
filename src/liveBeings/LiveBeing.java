@@ -253,7 +253,6 @@ public abstract class LiveBeing implements Drawable
 
 		AtkEffects effect = Battle.calcEffect(atkDex, defAgi, atkCrit, defCrit, receiver.getBA().getBlock().totalDefChance()) ;
 		int damage = Battle.calcDamage(effect, basicAtk * (1 - strengthReduction), basicDef, atkElems, receiver.defElems(), receiverElemMod) ;
-        // TODO são consideradas apenas as chances da magia de aplicar status, deve considerar também as chances-base do atacante
 		Map<Attributes, Double> inflictedStatus = Battle.calcStatus(spell.getSpecialAtt(), receiver.getBA().baseDefChances(), BA.baseDurations()) ;				
 		
 		spell.applyBuffs(this) ;
@@ -647,7 +646,7 @@ public abstract class LiveBeing implements Drawable
 	
 	private double timeToWin(LiveBeing defender)
 	{
-		// TODO - consider special ba, element mult, mp with spells and items
+		// betaTODO - consider special ba, element mult, mp with spells and items
 		// Dano = nHits . hitRate . (PhyAtkRate . PhyDam + MagAtkRate . MagDam + BloodRate . BloodDam + PoisonRate . PoisonDam)
 		double rateMagAtkAttacker =	this instanceof Player ? 0.4147 :  0.366;
 		double ratePhyAtkAttacker = 0.5 - rateMagAtkAttacker / 2.0  ;

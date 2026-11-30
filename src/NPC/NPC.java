@@ -46,7 +46,7 @@ public abstract class NPC implements Interactable
     protected final Map<NPCMenu, List<GameTextButton>> menuButtons ;
 	protected int currentMenuID ;
 	protected int selOption ;
-	protected GameWindow window ;
+	protected GameWindow window ; // betaTODO - todas as windows ficam com o jogador
 	private Hitbox hitbox ;
 	private boolean isInteracting ;
 	

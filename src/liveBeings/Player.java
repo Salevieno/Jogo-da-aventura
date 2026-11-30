@@ -324,7 +324,7 @@ public class Player extends LiveBeing
 	{
 		if (spell == null) { Log.warn("Trying to learn a null spell") ; return ;}
 		if (spell.getLevel() != 0) { Log.warn("Trying to learn a spell whose level is not 0"); return ;}
-		
+
 		spell.incLevel(1) ;
     	SpellsBar.updateSpells(getUsableSpells()) ;
 	}

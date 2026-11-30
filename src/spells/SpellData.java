@@ -19,7 +19,7 @@ public abstract class SpellData
         new Spell(3, "", "", "", SpellTypes.passive, -1, -1, Elements.neutral, Path.SPELLS_IMG + "spellknight3.png", 5, -1, Map.of(0, 3), -1, -1, Map.of()) ;
         new Spell(4, "", "", "", SpellTypes.support, 100, 20, Elements.neutral, Path.SPELLS_IMG + "spellknight4.png", 5, 40, Map.of(1, 3), -1, -1, Map.of()) ;
         new Spell(5, "", "", "", SpellTypes.support, 80, 150, Elements.neutral, Path.SPELLS_IMG + "spellknight5.png", 5, 30, Map.of(2, 3), 1, -1, Map.of()) ;
-        new Spell(6, "", "", "", SpellTypes.offensive, 50, -1, Elements.neutral, Path.SPELLS_IMG + "spellknight6.png", 5, 40, Map.of(3, 3), -1, -1, Map.of(Attributes.magDef, new AttMod(-0.04, 0.0), Attributes.dex, new AttMod(0.01, 0.0), Attributes.critAtk, new AttMod(0.01, 0.0))) ;
+        new Spell(6, "", "", "", SpellTypes.offensive, 50, -1, Elements.neutral, Path.SPELLS_IMG + "spellknight6.png", 5, 40, Map.of(3, 3), -1, -1, Map.of(Attributes.magDef, new AttMod(-0.04, 0.0), Attributes.dex, new AttMod(0.01, 0.0), Attributes.critAtk, new AttMod(0.0, 0.01))) ;
         new Spell(7, "", "", "", SpellTypes.passive, -1, -1, Elements.neutral, Path.SPELLS_IMG + "spellknight7.png", 5, -1, Map.of(4, 3), -1, -1, Map.of()) ;
         new Spell(8, "", "", "", SpellTypes.offensive, 50, -1, Elements.neutral, Path.SPELLS_IMG + "spellknight8.png", 5, 50, Map.of(5, 3), -1, -1, Map.of(Attributes.magAtk, new AttMod(0.04, 10.0), Attributes.critAtk, new AttMod(0.01, 0.0))) ;
         new Spell(9, "", "", "", SpellTypes.support, 200, 150, Elements.neutral, Path.SPELLS_IMG + "spellknight9.png", 5, 5, Map.of(6, 3), 2, -1, Map.of()) ;

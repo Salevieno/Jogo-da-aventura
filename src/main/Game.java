@@ -39,10 +39,9 @@ import windows.ShopBag;
 
 public class Game
 {
-	// TODO arquivos - nomes das criaturas
+    // ALPHA
     // TODO criar lista de itens usáveis e remover apenas os usáveis
     // TODO corrigir funcionamento das magias
-	// ideia de magia - todo personagem pode inspecionar para aprender 1 att ou 2 da criatura, mas tem que estar perto e isso pode provocar certas criaturas meio agressivas
     // TODO remapeamento de teclas
 		// movimento -> WASD e setas | analogico
         // interação -> e | Y
@@ -61,10 +60,17 @@ public class Game
 		// pet -> status
 		// bestiary -> status
 		// hints -> apenas no início do jogo
+
+    // BETA
+	// betaTODO arquivos - nomes das criaturas
+    // betaTODO window shake
+    // betaTODO animação item indo até a mochila ao ser adicionado
+
+    // RELEASE
+
+	// ideia de magia - todo personagem pode inspecionar para aprender 1 att ou 2 da criatura, mas tem que estar perto e isso pode provocar certas criaturas meio agressivas
 	// optionalTODO - unificar throw item, calcPhysicalAtk e useSpell dos liveBeings
 	// optionalTODO - magias e flechas são projéteis que precisam acertar o oponente para dar dano
-    // optionalTODO window shake
-    // optionalTODO animação item indo até a mochila ao ser adicionado
 
 	private GameStates state ;
 	private boolean shouldRepaint; // tells if the panel should be repainted, responding to multiple requests only once
@@ -106,7 +112,7 @@ public class Game
 	protected static void create()
 	{
 		game = new Game() ;
-		game.player = new Player("Player", "", 4);
+		game.player = new Player("Player", "", 0);
 		game.player.setPos(Screen.getMe().getCenterAsDouble());
 	}
 

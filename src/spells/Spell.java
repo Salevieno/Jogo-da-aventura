@@ -152,11 +152,11 @@ public class Spell
 		if (increment <= 0) { return ;}
 		int inc = Math.min(increment, maxLevel - level) ;
 		level += inc ;
-		if (2 <= level)
+		if (2 <= level) // FIXME não deveria ser 1 <= level?
 		{
 			for (int i = 0 ; i <= inc - 1 ; i += 1)
 			{
-				mpCost *= 1.2 ;
+				// mpCost *= 1.2 ;
 			}
 		}
 	}
