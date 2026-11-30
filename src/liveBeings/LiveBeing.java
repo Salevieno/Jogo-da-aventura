@@ -112,6 +112,7 @@ public abstract class LiveBeing implements Drawable
 
 	public abstract Point center() ;
 	public abstract Point headPos() ;
+	public abstract Point feetPos() ;
 
     private double calcStrengthReduction()
     {
@@ -947,10 +948,10 @@ public abstract class LiveBeing implements Drawable
 		int outerRadius = 15 ;
 		
 		// draw fill
-		GamePanel.getDP().drawAnnularSector(getPos(), innerRadius, outerRadius, angleStart, angleFilledSpan, stroke, Palette.colors[21], null) ;
+		GamePanel.getDP().drawAnnularSector(feetPos(), innerRadius, outerRadius, angleStart, angleFilledSpan, stroke, Palette.colors[21], null) ;
 		
 		// draw contour
-		GamePanel.getDP().drawAnnularSector(getPos(), innerRadius, outerRadius, angleStart, angleMaxSpan, stroke, null, Palette.colors[0]) ;
+		GamePanel.getDP().drawAnnularSector(feetPos(), innerRadius, outerRadius, angleStart, angleMaxSpan, stroke, null, Palette.colors[0]) ;
 	}
 
 	public void takeDamage(int damage)

@@ -157,6 +157,7 @@ public class Pet extends LiveBeing
 	
 	public Point center() { return new Point((int) pos.x, (int) pos.y - size.height / 2) ;}
 	public Point headPos() { return new Point((int) pos.x, (int) pos.y - size.height) ;}
+	public Point feetPos() { return new Point((int) pos.x, (int) pos.y) ;}
 
 	public Directions randomNewDirection(Directions originalDir)
 	{

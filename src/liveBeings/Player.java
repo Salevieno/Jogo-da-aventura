@@ -296,6 +296,7 @@ public class Player extends LiveBeing
 
 	public Point center() { return new Point((int) (pos.x), (int) (pos.y - 0.5 * size.height)) ;}
 	public Point headPos() { return new Point((int) (pos.x), (int) (pos.y - size.height)) ;}
+	public Point feetPos() { return new Point((int) (pos.x), (int) (pos.y)) ;}
 
 	public static boolean setIsFormed(Equip[] EquipID)
 	{

@@ -84,6 +84,7 @@ public class Creature extends LiveBeing
 	public Point center() { return new Point((int) pos.x, (int) pos.y) ;}
 
 	public Point headPos() { return new Point((int) (pos.x), (int) (pos.y - 0.5 * size.height)) ;}
+	public Point feetPos() { return new Point((int) (pos.x), (int) (pos.y + 0.5 * size.height)) ;}
 
     public boolean playerIsInVisionRange() { return Game.getPlayer().isAlive() && Util.dist(Game.getPlayer().getPos(), getPos()) <= type.getVision() ;}
 	
