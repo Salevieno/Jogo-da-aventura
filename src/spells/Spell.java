@@ -51,7 +51,7 @@ public class Spell
 	private static final List<Spell> ALL_INSTANCES = new ArrayList<>() ;
 	
 	// optionalTODO separar spell type de spell
-	protected Spell(int id, String name, String info, String description, SpellTypes type, int cooldown, int duration,
+	protected Spell(int id, String name, String info, String description, SpellTypes type, double cooldown, int duration,
 			Elements elem, String imagePath, int maxLevel, int mpCost, Map<Integer, Integer> preRequisites,
 			int buffID, int nerfID, Map<Attributes, AttMod> attMods)
 	{
@@ -70,8 +70,8 @@ public class Spell
 		this.attMods = attMods ;
 		this.atkMod = new AttackModifiers() ;
 		this.isActive = false;
-		this.cooldownTimer = new GameTimer(cooldown / 80.0) ; // TODO corrigir
-		this.durationTimer = new GameTimer(duration / 1.0) ;
+		this.cooldownTimer = new GameTimer(cooldown) ;
+		this.durationTimer = new GameTimer(duration) ;
 		this.elem = elem;
 		this.effect = info;
 		this.description = description;
