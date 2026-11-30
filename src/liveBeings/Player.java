@@ -1272,7 +1272,10 @@ public class Player extends LiveBeing
         if (usableItem.canUse(this))
         {
             usableItem.use(this) ;
-            bag.remove(item, 1) ;
+            if (!(usableItem instanceof Equip))
+            {
+                bag.remove(item, 1) ;
+            }
         }
 	}
 	
