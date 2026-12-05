@@ -61,7 +61,6 @@ import maps.GroundType;
 import maps.TreasureChest;
 import screen.Screen;
 import sidebar.HotKeysBar;
-import sidebar.SpellsBar;
 import spells.Buff;
 import spells.Spell;
 import spells.SpellTypes;
@@ -309,7 +308,6 @@ public class Player extends LiveBeing
 		return 10 * (3 * (level - 1) * (level - 1) + 3 * (level - 1) + 1) - 5 ;
 	}
 	
-	
 	public void setAttPoints(int attPoints)
 	{
 		this.attPoints = attPoints;
@@ -321,15 +319,6 @@ public class Player extends LiveBeing
         List<Spell> spellsToAdd = Spell.getAll().subList(firstSpellID - 1, firstSpellID + 10) ;
         spellsToAdd.forEach(spell -> spells.add(new Spell(spell))) ;
 	}
-	public void learnSpell(Spell spell)
-	{
-		if (spell == null) { Log.warn("Trying to learn a null spell") ; return ;}
-		if (spell.getLevel() != 0) { Log.warn("Trying to learn a spell whose level is not 0"); return ;}
-
-		spell.incLevel(1) ;
-    	SpellsBar.updateSpells(getUsableSpells()) ;
-	}
-	
 	public boolean isInContactWithNPC() { return npcInContact != null ;}
 	public boolean isInteractingWithNPC() { return npcInContact != null && npcInContact.isInteracting() ;}
 	public boolean weaponIsEquipped() { return (equips[0] != null) ;}

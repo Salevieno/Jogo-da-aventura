@@ -205,7 +205,7 @@ public abstract class LiveBeing implements Drawable
 		switch (spell.getId())
 		{
 			case 44:
-				double perc = 0.04 * spell.getLevel() * magicAtkBonus() ;
+				double perc = 0.04 * spell.getLevel() * magicAtkBonus() ; // optionalTODO transformar em spell bonus dentro de BA para qq att
                 incPersonalAttribute(PA.getLife(), (int) (perc * PA.getLife().getMaxValue()), true) ;
 				break ;
 				

@@ -102,6 +102,22 @@ public abstract class LoadingGame
 				player.setMap(GameMap.getAllMaps().get(player.getJob())) ;
 			}
 			player.getMap().activateAnimations() ;
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
+            player.levelUp();
 			SideBar.initialize();
 
 			if (Game.getSettings().getMusicIsOn())

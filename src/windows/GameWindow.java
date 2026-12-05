@@ -126,7 +126,7 @@ public abstract class GameWindow
 
     public void updateSelectedItemOnHover(Point mousePos)
     {
-        int itemHoveredID = itemHoveredID(mousePos) ; // TODO permitir não ter nenhum item selecionado
+        int itemHoveredID = itemHoveredID(mousePos) ;
 
         if (itemHoveredID == -1 || item == itemHoveredID) { return ;}
       

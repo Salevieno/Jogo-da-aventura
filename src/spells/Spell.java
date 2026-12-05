@@ -142,7 +142,7 @@ public class Spell
 	public boolean isReady() { return cooldownTimer.hasFinished() ;}
 	public boolean isActive() { return isActive ;}
 	public boolean isMaxed() { return level == maxLevel ;}
-	public boolean isUsable() { return !type.equals(SpellTypes.passive) && !type.equals(SpellTypes.auto) && 0 < level ;}
+	public boolean isUsable() { return !type.equals(SpellTypes.passive) && !type.equals(SpellTypes.auto) && 1 <= level ;}
 	public void activate() {isActive = true ; durationTimer.start() ;}
 	public void deactivate() {isActive = false ; durationTimer.stop() ; durationTimer.reset() ;}
     public void resetDurationTimer() { durationTimer.reset() ;}
@@ -152,11 +152,11 @@ public class Spell
 		if (increment <= 0) { return ;}
 		int inc = Math.min(increment, maxLevel - level) ;
 		level += inc ;
-		if (2 <= level) // FIXME não deveria ser 1 <= level?
+		if (2 <= level)
 		{
 			for (int i = 0 ; i <= inc - 1 ; i += 1)
 			{
-				// mpCost *= 1.2 ;
+				mpCost *= 1.2 ;
 			}
 		}
 	}

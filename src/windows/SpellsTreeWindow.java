@@ -18,6 +18,7 @@ import main.Log;
 import main.Palette;
 import main.Path;
 import screen.Screen;
+import sidebar.SpellsBar;
 import spells.Spell;
 import spells.SpellTypes;
 import utilities.Util;
@@ -132,20 +133,20 @@ public class SpellsTreeWindow extends GameWindow
 	
 	private void acquireSpell(Player player)
 	{
-		Spell spell = spellsOnPage.get(item) ;
+        Spell spell = spellsOnPage.get(item) ;
+
+        if (spell == null) { Log.warn("Trying to acquire a null spell") ; return ;}
 		if (!spells.contains(spell)) { return ;}
 
-		if (spell.getLevel() == 0)
-		{
-			player.learnSpell(spell);
-			return ;
-		}
 		spell.incLevel(1) ;
 		if (spell.getType().equals(SpellTypes.passive))
 		{
             spell.applyPassiveEffect(player) ;
 		}
-		
+		if (spell.getLevel() == 1)
+		{
+            SpellsBar.updateSpells(player.getUsableSpells()) ;
+		}
 	}
 	
 	private void updateSpellsDistribution()
