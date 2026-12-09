@@ -614,7 +614,7 @@ public abstract class LiveBeing implements Drawable
 				satiationCounter.start() ;
 				if (PA.getSatiation().getCurrentValue() == 0)
 				{
-					takeDamage(1) ;
+					takeDamage((int) Math.ceil(0.05 * PA.getLife().getMaxValue())) ;
 				}
 			}
 		}
@@ -630,7 +630,7 @@ public abstract class LiveBeing implements Drawable
 				thirstCounter.start() ;
 				if (PA.getThirst().getCurrentValue() == 0)
 				{
-					takeDamage(1) ;
+					takeDamage((int) Math.ceil(0.02 * PA.getLife().getMaxValue())) ;
 				}
 			}
 		}
