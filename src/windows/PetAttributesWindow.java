@@ -19,7 +19,6 @@ import main.GamePanel;
 import main.ImageLoader;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import screen.Screen;
 import utilities.Util;
 
@@ -95,9 +94,8 @@ public class PetAttributesWindow extends AttributesWindow
 		SpriteAnimation userImage = pet.getMovingAni().spriteIdle ;
 		userImage.display(GamePanel.getDP(), userPos, Align.center) ;
 		
-		String[] attText = Game.getAllText().get(TextCategories.attributes) ;
 		GamePanel.getDP().drawText(namePos, Align.center, pet.getName(), namefont, Palette.colors[0]) ;		
-		GamePanel.getDP().drawText(levelPos, Align.center, attText[0] + ": " + pet.getLevel(), font, Palette.colors[7]) ;
+		GamePanel.getDP().drawText(levelPos, Align.center, ATT_TEXT_LIST.get(0) + ": " + pet.getLevel(), font, Palette.colors[7]) ;
 		
 		//	Equips
 		if (pet.getEquip() != null)
@@ -111,8 +109,8 @@ public class PetAttributesWindow extends AttributesWindow
 		}
 
 		// attributes
-		String lifeText = attText[1] + ": " + Util.round(pet.getPA().getLife().getCurrentValue(), 1) ;
-		String mpText = attText[2] + ": " + Util.round(pet.getPA().getMp().getCurrentValue(), 1) ;
+		String lifeText = ATT_TEXT_LIST.get(1) + ": " + Util.round(pet.getPA().getLife().getCurrentValue(), 1) ;
+		String mpText = ATT_TEXT_LIST.get(2) + ": " + Util.round(pet.getPA().getMp().getCurrentValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, font, Palette.colors[7]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, font, Palette.colors[20]) ;
 				
@@ -124,7 +122,7 @@ public class PetAttributesWindow extends AttributesWindow
 			GamePanel.getDP().drawImage(ATT_ICONS[i], Util.translate(attPos.get(i), -15, 0), Scale.unit, Align.center) ;
 			GamePanel.getDP().drawText(attPos.get(i), Align.centerLeft, attValue, font, Palette.colors[0]) ;
 		}
-		String critValue = attText[9] + ": " + Util.round(100 * pet.getBA().TotalCritAtkChance(), 1) + "%" ;
+		String critValue = ATT_TEXT_LIST.get(9) + ": " + Util.round(100 * pet.getBA().TotalCritAtkChance(), 1) + "%" ;
 		GamePanel.getDP().drawImage(CRIT_ICON, Util.translate(initialAttPos, -15, 72), Scale.unit, Align.center) ;
 		GamePanel.getDP().drawText(critPos, Align.centerLeft, critValue, font, Palette.colors[7]) ;
 	}

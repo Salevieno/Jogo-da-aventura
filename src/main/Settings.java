@@ -1,15 +1,12 @@
 package main;
 
 import java.awt.Point;
-import java.util.Arrays;
-import java.util.List;
 
 import NPC.NPC;
 import components.Quest;
 import graphics.Align;
 import graphics2.Draw;
 import liveBeings.LiveBeing;
-import utilities.Util;
 
 public class Settings
 {
@@ -20,8 +17,6 @@ public class Settings
     private int damageAnimation ;
     private String language ;
 
-    private static final List<String> languages = Arrays.asList(Util.readcsvFile(Path.DADOS + "GameLanguages.csv").get(0)) ;
-
     public Settings(boolean musicIsOn, boolean soundEffectsAreOn, boolean showAtkRange, int attDisplay, int damageAnimation)
     {
         this.musicIsOn = musicIsOn ;
@@ -29,7 +24,7 @@ public class Settings
         this.showAtkRange = showAtkRange ;
         this.attDisplay = attDisplay ;
         this.damageAnimation = damageAnimation ;
-        this.language = languages.get(0) ;
+        this.language = Game.getLanguageDefault() ;
     }
 
     public void update(int item)
@@ -70,7 +65,7 @@ public class Settings
 		}
         if (item == 6)
         {
-            language = languages.get((languages.indexOf(language) + 1) % languages.size()) ;
+            language = Game.getLanguages().get((Game.getLanguages().indexOf(language) + 1) % Game.getLanguages().size()) ;
 
             // TODO incluir demais textos
             NPC.updateText(language) ;
@@ -101,7 +96,7 @@ public class Settings
                 Draw.settingSwitch(pos, align, GameFrame.isFullscreen()) ;
                 return ;
             case 6:
-                Draw.settingBars(pos, align, 60, languages.indexOf(language), languages.size()) ;
+                Draw.settingBars(pos, align, 60, Game.getLanguages().indexOf(language), Game.getLanguages().size()) ;
             default:
                 return ;
         }

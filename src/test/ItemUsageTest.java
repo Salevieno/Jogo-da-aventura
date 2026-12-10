@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import items.Fab;
 import items.Item;
 import items.Recipe;
+import main.Game;
 
 public class ItemUsageTest
 {
@@ -19,7 +20,7 @@ public class ItemUsageTest
 	{
 		if (Item.getAllItems().isEmpty())
 		{
-			Item.load("portugues");
+			Item.load(Game.getLanguageDefault());
 		}
 		if (Recipe.getAll().isEmpty())
 		{

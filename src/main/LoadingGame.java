@@ -2,11 +2,10 @@ package main;
 
 import java.awt.Dimension;
 import java.awt.Point;
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
 import Buildings.Building;
@@ -102,22 +101,6 @@ public abstract class LoadingGame
 				player.setMap(GameMap.getAllMaps().get(player.getJob())) ;
 			}
 			player.getMap().activateAnimations() ;
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
-            player.levelUp();
 			SideBar.initialize();
 
 			if (Game.getSettings().getMusicIsOn())
@@ -142,7 +125,6 @@ public abstract class LoadingGame
 		switch (step)
 		{
 			case 1:
-				loadAllText();
 				logInitializationTime("text", initialStepLoadingTime);
 				return;
 
@@ -198,32 +180,20 @@ public abstract class LoadingGame
 
 	}
 
-	private static void loadAllText()
-	{
+    @SuppressWarnings("unchecked")
+    public static Map<String, String> loadText(String language, String category)
+    {
+        Map<String, String> text = new LinkedHashMap<>() ;
+        JSONObject textData = Util.readJsonObject(Path.DADOS + "/" + language + "/" + category + ".json") ;
 
-		JSONObject textData = Util.readJsonObject(Path.TEXT_BR);
+        for (Object entrySet : textData.entrySet())
+        {
+            Map.Entry<String, String> entry = (Map.Entry<String, String>) entrySet ;
+            text.put(entry.getKey(), entry.getValue()) ;
+        }
 
-		Iterator<?> iterator = textData.keySet().iterator();
-
-		while (iterator.hasNext())
-		{
-			Object key = iterator.next();
-			TextCategories catName = TextCategories.catFromBRName((String) key);
-
-			if (catName == null) { continue ;}
-
-			JSONArray listText = (JSONArray) textData.get(key);
-
-			List<String> listValues = new ArrayList<>();
-			for (int j = 0; j <= listText.size() - 1; j += 1)
-			{
-				listValues.add((String) listText.get(j));
-			}
-
-			Game.getAllText().put(catName, listValues.toArray(new String[] {}));
-		}
-
-	}
+        return text ;
+    }
 	
 	protected static void display(Point mousePos)
 	{

@@ -8,10 +8,9 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import UI.GameButton;
 import UI.GameTextButton;
@@ -81,7 +80,6 @@ public class Game
 	private double difficultLevel ;
 	private int saveSlotInUse ;	
 	private GameTimer dayTimer ;
-	private final Map<TextCategories, String[]> allText ;	
     private final Settings settings ;
 	
 	private static final String MAIN_FONT_NAME = "Comics";
@@ -92,15 +90,16 @@ public class Game
 															KeyEvent.getKeyText(KeyEvent.VK_RIGHT)) ;
 	private static final List<String> KONAMI_CODE = List.of("Up", "Up", "Down", "Down", "Left", "Right", "Left", "Right", "B", "A") ;
 	private static final GameStates MAIN_STATE = GameStates.running;
-	public static final boolean DEBUG_MODE = false;
+	public static final boolean DEBUG_MODE = false;    
+    private static final List<String> LANGUAGES = Arrays.asList(Util.readcsvFile(Path.DADOS + "GameLanguages.csv").get(0)) ;    
+    private static final String LANGUAGE_DEFAULT = LANGUAGES.get(0) ;
 	private static final int DAY_DURATION = 600 ;
 	private static Game game ;
 
 	private Game()
 	{
 		System.out.println();
-		Log.info("Game version " + MainGame3_4.getVersion()) ;	
-		this.allText = new HashMap<>();
+		Log.info("Game version " + MainGame3_4.getVersion()) ;
 		this.settings = new Settings(true, true, false, 1, 0) ;
 		this.difficultLevel = 0.7;
 		this.saveSlotInUse = -1;
@@ -125,8 +124,9 @@ public class Game
 	public static Pet getPet() { return game.pet ;}
 	public static List<String> getArrowKeys() { return ARROW_KEYS ;}
 	public static boolean getShouldRepaint() { return game.shouldRepaint ;}
-	public static Map<TextCategories, String[]> getAllText() { return game.allText ;}
     public static double getDifficultLevel() { return game.difficultLevel ;}
+    public static List<String> getLanguages() { return LANGUAGES ;}
+    public static String getLanguageDefault() { return LANGUAGE_DEFAULT ;}
 	public static void setDifficultLevel(double difficultLevel) { game.difficultLevel = difficultLevel ;}
 	public static int getSaveSlotInUse() { return game.saveSlotInUse ;}
 	public static void setSaveSlotInUse(int newSaveSlotInUse) { game.saveSlotInUse = newSaveSlotInUse ;}

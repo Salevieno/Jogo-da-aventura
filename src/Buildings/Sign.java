@@ -3,6 +3,8 @@ package Buildings;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.Point;
+import java.util.List;
+import java.util.Map;
 
 import graphics.Align;
 import graphics.Scale;
@@ -11,9 +13,9 @@ import graphics2.Draw;
 import main.Game;
 import main.GamePanel;
 import main.ImageLoader;
+import main.LoadingGame;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import utilities.Util;
 
 public class Sign
@@ -24,11 +26,13 @@ public class Sign
 	private static final Image IMAGE = ImageLoader.loadImage(Path.BUILDINGS_IMG + "Sign.png") ;
 	private static final Image BOARD_IMAGE = ImageLoader.loadImage(Path.BUILDINGS_IMG + "SignBoard.png") ;
 	private static final Font MSG_FONT = new Font(Game.getMainFontName(), Font.BOLD, 13) ;
+    private static final List<String> TEXT_KEYS = List.of("j6sp2c","9gmtlr","9ut3lc","futuzt","k0bvp5");
+    private static final Map<String, String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "signMessages") ;
 
 	public Sign(Point pos, int cityID)
 	{
 		this.pos = pos ;
-        this.message = Game.getAllText().get(TextCategories.signMessages)[cityID] ;
+        this.message = TEXT.get(TEXT_KEYS.get(cityID)) ;
 	}
 
 	private boolean isInside(Point pos)

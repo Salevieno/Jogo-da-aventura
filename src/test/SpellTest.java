@@ -25,7 +25,7 @@ public class SpellTest
 // 		// BuffData.createBuffs();
 // 		// BuffData.createNerfs();
 // 		SpellData.createSpells() ;
-// 		// Item.load("portugues");
+// 		// Item.load(Game.getLanguageDefault());
 // 		// Recipe.load(Item.getAllItems()) ;
 // 		CreatureData.create(1.0) ;
 

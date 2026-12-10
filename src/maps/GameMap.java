@@ -35,10 +35,10 @@ import main.GameFrame;
 import main.GamePanel;
 import main.ImageLoader;
 import main.Interactable;
+import main.LoadingGame;
 import main.Log;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import music.MusicManager;
 import screen.Screen;
 import screen.Sky;
@@ -71,6 +71,7 @@ public abstract class GameMap
 	protected static final Clip MUSIC_FOREST = MusicManager.fileToClip(new File(Path.MUSIC + "floresta.wav").getAbsoluteFile()) ;
 	protected static final Clip MUSIC_SPECIAL = MusicManager.fileToClip(new File(Path.MUSIC + "12-Special.wav").getAbsoluteFile()) ;
 	private static final List<GameMap> ALL = new ArrayList<>() ;
+    private static final String ALL_IS_GOOD = LoadingGame.loadText(Game.getLanguageDefault(), "allIsGood").get("ihrb88").toString() ;
 
 	static
 	{
@@ -89,8 +90,6 @@ public abstract class GameMap
 		{
 			ALL_DIGGING_ITEMS.put(GeneralItem.getAll()[genItemIDs[i]], genItemPotentials[i]) ;
 		}
-
-		// Log.diggingItems(allDiggingItems) ;
 	}
 	
 	public GameMap(int id, String Name, Continents continent, int[] Connections, Image image, Clip music, List<GroundRegion> groundRegions, List<Building> building, List<NPC> npc, List<SpriteAnimation> animations)
@@ -440,9 +439,8 @@ public abstract class GameMap
  	public void displayTudoEstaBem()
  	{
  		Point pos = new Point(500, 10) ;
- 		String text = Game.getAllText().get(TextCategories.allIsGood)[0] ;
  		Font font = new Font(Game.getMainFontName(), Font.BOLD, 13) ;
- 		GamePanel.getDP().drawText(pos, Align.topLeft, 0, text, font, Palette.colors[19]) ;
+ 		GamePanel.getDP().drawText(pos, Align.topLeft, 0, ALL_IS_GOOD, font, Palette.colors[19]) ;
  	}
 	
  	public void display(Point pos, Align align, Scale scale)

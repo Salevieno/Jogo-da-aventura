@@ -71,7 +71,7 @@ public abstract class Opening
 		// LoadingEnfeite = ImageLoader.loadImage("\\Opening\\" + "LoadingEnfeite.png") ;
         
 		Screen screen = Screen.getMe() ;
-        updateLanguage("portugues") ;
+        updateLanguage(Game.getLanguageDefault()) ;
         ButtonFunction portAction = () -> { updateLanguage("portugues") ;} ;
 		ButtonFunction enAction = () -> { updateLanguage("english") ;} ;
 		GameButton portButton = new GameIconButton(screen.pos(0.9, 0.05), Align.center, ImageLoader.loadImage(Path.OPENING_IMG + "Port.png"), ImageLoader.loadImage(Path.OPENING_IMG + "PortSelected.png"), portAction) ;

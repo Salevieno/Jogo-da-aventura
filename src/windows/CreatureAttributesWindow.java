@@ -17,7 +17,6 @@ import main.ImageLoader;
 import main.Log;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import screen.Screen;
 import utilities.Util;
 
@@ -96,13 +95,12 @@ public class CreatureAttributesWindow extends AttributesWindow
 		SpriteAnimation userImage = creature.getType().getMovingAnimations().spriteIdle ;
 		userImage.display(GamePanel.getDP(), userPos, Align.center, imageScale) ;
 
-		String[] attText = Game.getAllText().get(TextCategories.attributes) ;
 		GamePanel.getDP().drawText(namePos, Align.center, creature.getName(), namefont, Palette.colors[0]) ;		
-		GamePanel.getDP().drawText(levelPos, Align.center, attText[0] + ": " + creature.getLevel(), font, Palette.colors[6]) ;
+		GamePanel.getDP().drawText(levelPos, Align.center, ATT_TEXT_LIST.get(0) + ": " + creature.getLevel(), font, Palette.colors[6]) ;
 		
 		// attributes
-		String lifeText = attText[1] + ": " + Util.round(creature.getPA().getLife().getCurrentValue(), 1) ;
-		String mpText = attText[2] + ": " + Util.round(creature.getPA().getMp().getCurrentValue(), 1) ;
+		String lifeText = ATT_TEXT_LIST.get(1) + ": " + Util.round(creature.getPA().getLife().getCurrentValue(), 1) ;
+		String mpText = ATT_TEXT_LIST.get(2) + ": " + Util.round(creature.getPA().getMp().getCurrentValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, font, Palette.colors[6]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, font, Palette.colors[5]) ;
 				

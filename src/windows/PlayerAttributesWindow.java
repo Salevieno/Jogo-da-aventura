@@ -22,9 +22,9 @@ import main.Elements;
 import main.Game;
 import main.GamePanel;
 import main.ImageLoader;
+import main.LoadingGame;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import screen.Screen;
 import shared.SharedImages;
 import utilities.Util;
@@ -39,8 +39,6 @@ public class PlayerAttributesWindow extends AttributesWindow
     private final Point[] eqSlotCenter ;
 	private final Point[] eqTextPos ;
 	private final Point[] elemPos ;
-    
-    private final String[] attText ;
     private final Point lifePos ;
     private final Point mpPos ;
     private final int attTextImgOffset ;
@@ -79,6 +77,13 @@ public class PlayerAttributesWindow extends AttributesWindow
     private static final Font FONT_SMALL = new Font(Game.getMainFontName(), Font.BOLD, 9) ;
     private static final Font FONT_STD = new Font(Game.getMainFontName(), Font.BOLD, 11) ;
 
+    private static final List<String> TABS_KEYS = List.of("zglo7y","t6hv9t","93csjn");
+    private static final Map<String, String> TABS_TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "playerWindowTabs") ;
+    private static final List<String> CLASSES_KEYS = List.of("0nu18r","7yahh8","gcdosn","ladodr","b6d8z1");
+    private static final Map<String, String> CLASSES_TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "classes") ;
+    private static final List<String> PROCLASSES_KEYS = List.of("uw0kgc","tx8zb2","2b5sc2","19un92","ifn50f","lzzxfq","8c6gkl","29roeh","inp9vh","m4hbx8") ;
+    private static final Map<String, String> PROCLASSES_TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "proClasses") ;
+
 	public PlayerAttributesWindow()
 	{		
 		super(TAB_IMAGES.get(0), 3, Screen.getMe().pos(0.01, 0.25)) ;
@@ -107,7 +112,6 @@ public class PlayerAttributesWindow extends AttributesWindow
             Util.translate(eqSlotCenter[3], eqSlotSize / 2 - 12, eqSlotSize / 2 - 12)
         } ;
 
-		this.attText = new String[] {"Nível", "Vida", "Mana", "Atq Fis", "Atq Mag", "Def Fis", "Def Mag", "Destreza", "Agilidade", "Crítico", "Atordoamento", "Bloqueio", "Sangramento", "Envenenamento", "Silêncio", "Elemento", "Coleta", "Exp", "Ouro", "Saciedade", "Água"} ;
 		this.lifePos = Util.translate(topLeftPos, 37, 49) ;
 		this.mpPos = Util.translate(lifePos, 0, 27) ;
 		this.attTextImgOffset = 12 + 4 ;
@@ -143,9 +147,7 @@ public class PlayerAttributesWindow extends AttributesWindow
         this.player = Game.getPlayer() ;
 
         this.levelText = "Level: " + player.getLevel() ;
-		String[] classesText = Game.getAllText().get(TextCategories.classes) ;
-		String[] proClassesText = Game.getAllText().get(TextCategories.proclasses) ;
-        this.jobText = player.getProJob() == 0 ? classesText[player.getJob()] : proClassesText[2 * player.getJob() + player.getProJob() - 1] ;
+        this.jobText = player.getProJob() == 0 ? CLASSES_TEXT.get(CLASSES_KEYS.get(player.getJob())) : PROCLASSES_TEXT.get(PROCLASSES_KEYS.get(2 * player.getJob() + player.getProJob() - 1)) ;
         
         if (this.incAttButtons.isEmpty())
         {
@@ -241,8 +243,8 @@ public class PlayerAttributesWindow extends AttributesWindow
 	private void displayAttributes()
 	{
         // Vida e mana
-		String lifeText = attText[1] + ": " + Util.round(player.getPA().getLife().getTotalValue(), 1) ;
-		String mpText = attText[2] + ": " + Util.round(player.getPA().getMp().getTotalValue(), 1) ;
+		String lifeText = ATT_TEXT_LIST.get(1) + ": " + Util.round(player.getPA().getLife().getTotalValue(), 1) ;
+		String mpText = ATT_TEXT_LIST.get(2) + ": " + Util.round(player.getPA().getMp().getTotalValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, attFont, Palette.colors[7]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, attFont, Palette.colors[19]) ;
 		
@@ -297,7 +299,6 @@ public class PlayerAttributesWindow extends AttributesWindow
 	{
 		
 		Color textColor = Palette.colors[0] ;
-		String[] attText = Game.getAllText().get(TextCategories.attributes) ;
 		
 		int leftColX = 44 + 4 ;
 		int rightColX = 197 + 4 ;
@@ -306,11 +307,11 @@ public class PlayerAttributesWindow extends AttributesWindow
 		int bottomRowY = 35 + 261 ;
 		
 		// Titles
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, topRowY), Align.centerLeft, attText[10], FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, topRowY), Align.centerLeft, attText[11], FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, secondRowY), Align.centerLeft, attText[12], FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, secondRowY), Align.centerLeft, attText[13], FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, bottomRowY), Align.centerLeft, attText[14], FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, topRowY), Align.centerLeft, ATT_TEXT_LIST.get(10), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, topRowY), Align.centerLeft, ATT_TEXT_LIST.get(11), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, secondRowY), Align.centerLeft, ATT_TEXT_LIST.get(12), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, secondRowY), Align.centerLeft, ATT_TEXT_LIST.get(13), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, bottomRowY), Align.centerLeft, ATT_TEXT_LIST.get(14), FONT_STD, textColor) ;
 
 		// att values
 		Point stunValuesPos = Util.translate(topLeftPos, leftColX, 56) ;
@@ -397,15 +398,12 @@ public class PlayerAttributesWindow extends AttributesWindow
 	public void display(Point mousePos)
 	{		
         Image tabImage = TAB_IMAGES.get(tab) ;
-		
-		// Main window
+
 		GamePanel.getDP().drawImage(tabImage, topLeftPos, Align.topLeft) ;
         
-        // tab names
-		String[] tabsText = Game.getAllText().get(TextCategories.playerWindow) ;
-		for (int i = 0 ; i <= tabsText.length - 1 ; i += 1)
+		for (int i = 0 ; i <= TABS_TEXT.size() - 1 ; i += 1)
 		{
-			GamePanel.getDP().drawText(Util.translate(tabsTextPos, 0, 90 * i), Align.center, 90, tabsText[i], TITLE_FONT, Palette.colors[0]) ;
+			GamePanel.getDP().drawText(Util.translate(tabsTextPos, 0, 90 * i), Align.center, 90, TABS_TEXT.get(TABS_KEYS.get(i)), TITLE_FONT, Palette.colors[0]) ;
 		}
 			
 		switch (tab)

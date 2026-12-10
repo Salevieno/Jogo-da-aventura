@@ -2,8 +2,12 @@ package windows;
 
 import java.awt.Image;
 import java.awt.Point;
+import java.util.List;
+import java.util.Map;
 
+import main.Game;
 import main.ImageLoader;
+import main.LoadingGame;
 import main.Path;
 
 
@@ -22,7 +26,11 @@ public abstract class AttributesWindow extends GameWindow
 	protected static final Image HERB_ICON = ImageLoader.loadImage(Path.WINDOWS_IMG + "attIcons\\" + "HerbIcon.png") ;
 	protected static final Image WOOD_ICON = ImageLoader.loadImage(Path.WINDOWS_IMG + "attIcons\\" + "WoodIcon.png") ;
 	protected static final Image METAL_ICON = ImageLoader.loadImage(Path.WINDOWS_IMG + "attIcons\\" + "MetalIcon.png") ;
+    
+    private static final List<String> ATT_KEYS = List.of("shq8sm","t5njk7","j85u32","q2nsb0","duae1b","3khf2a","slwrpm","ht6b9i","mblw1y","ieo4kl","x6bdcx","55l7kb","tetbnb","ywvvb6","getyo6","dqosdw","jmevrx","5yook3","zpo05v","n5vv2s");
+    private static final Map<String, String> ATT_TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "attributes") ;
 	
+    protected static final List<String> ATT_TEXT_LIST = ATT_KEYS.stream().map(ATT_TEXT::get).toList() ;
 	protected static final Image[] ATT_ICONS = new Image[] {PHY_ATK_ICON, MAG_ATK_ICON, PHY_DEF_ICON, MAG_DEF_ICON, DEX_ICON, AGI_ICON} ;
 	protected static final Image[] COLLECT_ICONS = new Image[] {HERB_ICON, WOOD_ICON, METAL_ICON} ;
 	

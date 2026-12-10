@@ -32,10 +32,10 @@ import liveBeings.Player;
 import main.Game;
 import main.GamePanel;
 import main.ImageLoader;
+import main.LoadingGame;
 import main.Log;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import screen.Screen;
 import utilities.Util;
 
@@ -68,6 +68,8 @@ public class BagWindow extends GameWindow
 	private static final Image TAB_SELECTED_IMAGE = ImageLoader.loadImage(Path.WINDOWS_IMG + "BagTabSelected.png") ;    
     private static final Dimension TAB_SIZE = Util.getSize(TAB_IMAGE) ;
     private static final Dimension SLOT_SIZE = Util.getSize(SLOT_IMAGE) ;
+    private static final List<String> MENU_KEYS = List.of("n9cf7e","sdy2xv","r7kqa1","qqyvgk","0edt0w","hvzddf","n5atfn","idos7m","23cfyr","p7u6wu");
+    private static final Map<String, String> BAG_MENU_NAMES = LoadingGame.loadText(Game.getLanguageDefault(), "bagMenus") ;
 
     public BagWindow()
 	{
@@ -499,8 +501,7 @@ public class BagWindow extends GameWindow
 
 	private void displayTabs(Point mousePos)
 	{
-		String[] tabNames = Game.getAllText().get(TextCategories.bagMenus) ;
-		for (int i = 0 ; i <= tabNames.length - 1 ; i += 1)
+		for (int i = 0 ; i <= MENU_KEYS.size() - 1 ; i += 1)
 		{
 			Point tabPos = Util.translate(tabTextPos.get(i), 0, -5) ;
 			boolean selected = i == tab ;
@@ -508,7 +509,7 @@ public class BagWindow extends GameWindow
 			switchTabOnHover(mousePos, tabPos, i) ;
 
             GamePanel.getDP().drawImage(selected ? TAB_SELECTED_IMAGE : TAB_IMAGE, tabPos, Align.center);
-			GamePanel.getDP().drawText(tabTextPos.get(i), Align.center, tabNames[i], TITLE_FONT, textColor) ;
+			GamePanel.getDP().drawText(tabTextPos.get(i), Align.center, BAG_MENU_NAMES.get(MENU_KEYS.get(i)), TITLE_FONT, textColor) ;
 		}
 	}
 

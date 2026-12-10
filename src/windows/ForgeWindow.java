@@ -7,6 +7,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import animations.MessageAnimation;
 import graphics.Align;
@@ -19,9 +20,9 @@ import liveBeings.Player;
 import main.Game;
 import main.GamePanel;
 import main.ImageLoader;
+import main.LoadingGame;
 import main.Palette;
 import main.Path;
-import main.TextCategories;
 import screen.Screen;
 import shared.SharedImages;
 import utilities.Util;
@@ -44,7 +45,8 @@ public class ForgeWindow extends GameWindow
 
 	private static final int QTD_ITEMS_ON_PAGE = 10 ;
 	private static final Image IMAGE = ImageLoader.loadImage(Path.WINDOWS_IMG + "Forge.png") ;
-	private static final List<String> MESSAGES = Arrays.asList(Game.getAllText().get(TextCategories.forgeWindowMessages)) ;	
+    private static final List<String> TEXT_KEYS = List.of("2d84iv","a26hf1","ujpoy5","egmk4p","nfusj5","ig9aut");
+    private static final Map<String, String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "forgeWindowMessages") ;
 
 	public ForgeWindow()
 	{
@@ -69,7 +71,7 @@ public class ForgeWindow extends GameWindow
 		this.bag = null ;
 		this.itemsForForge = new ArrayList<>() ;
 		this.itemsOnPage = new ArrayList<>() ;
-		this.message = MESSAGES.get(0) ;
+		this.message = TEXT.get(TEXT_KEYS.get(0)) ;
 		this.item = 0 ;
 	}
 
@@ -95,7 +97,7 @@ public class ForgeWindow extends GameWindow
 
 	private void displayMessage(int i)
 	{
-		message = MESSAGES.get(i) ;
+		message = TEXT.get(TEXT_KEYS.get(i)) ;
 		Point pos = Util.translate(topLeftPos, 0, - 30) ;
 		MessageAnimation.start(pos, message, Palette.colors[0]) ;
 	}
@@ -214,7 +216,7 @@ public class ForgeWindow extends GameWindow
 	{
 		GamePanel.getDP().drawImage(image, topLeftPos, Scale.unit, Align.topLeft, stdOpacity) ;		
 		GamePanel.getDP().drawText(titlePos, Align.center, name, TITLE_FONT, Palette.colors[1]) ;
-		GamePanel.getDP().drawText(messagePos, Align.center, MESSAGES.get(0), STD_FONT, STD_COLOR) ;
+		GamePanel.getDP().drawText(messagePos, Align.center, TEXT.get(TEXT_KEYS.get(0)), STD_FONT, STD_COLOR) ;
 		
 		for (int i = 0 ; i <= itemsOnPage.size() - 1 ; i += 1)
 		{

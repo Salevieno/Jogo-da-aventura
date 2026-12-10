@@ -40,28 +40,12 @@
     "Quest"
   ],
 
-  "bestiário": [
-    "Bestiário",
-    "Nível",
-    "Vida",
-    "Exp",
-    "Ouro",
-    "Itens"
-  ],
-
   "classes": [
     "Cavaleiro",
     "Mago",
     "Arqueiro",
     "Animal",
     "Ladrão"
-  ],
-
-  "equipamentos": [
-    "Arma",
-    "Escudo",
-    "Armadura",
-    "Flecha"
   ],
 
   "menu de dicas": [
@@ -90,86 +74,9 @@
     "Se todos os seus equipamentos tiverem o mesmo elemento, ele se torna o seu superelemento. Cada superelemento te dá um poder especial!"
   ],
 
-  "novo jogo": [
-    "Qual o seu nome?",
-    "Qual o seu sexo?",
-    "Nível de ousadia:",
-    "(1) Baixo (2) Médio (3) Alto",
-    "Escolha sua classe:",
-    "Cavaleiro (0)",
-    "Mago (1)",
-    "Arqueiro (2)",
-    "Animal (3)",
-    "Ladrão (4)",
-    "Cavaleiros são poderosos guerreiros corpo-a-corpo. Eles tem grande ataque, poder e vitalidade e são os guerreiros mais fortes do reino.",
-    "Magos tem o maior poder mágico. Eles controlam os elementos e podem usar poderes sobrenaturais para manipular a magia e a vida.",
-    "Arqueiros são guerreiros especializados em luta à distância. Eles usam poder físico combinado com o controle dos elementos.",
-    "Animais vivem em harmonia com a natureza e podem usufruir dos seus poderes. Eles tem grande poder sobre a vida e incrível agilidade.",
-    "Ladrões são os mais ágeis em todo o reino. Eles atacam cruelmente qualquer inimigo que cruze o seu caminho buscando poder e riqueza.",
-    "Loading..."
-  ],
-
-  "menu de opções": [
-    "Música:",
-    "Efeitos sonoros:",
-    "Mostrar alcance:",
-    "Tela de atributos:",
-    "Animação do dano:",
-    "Tela cheia:",
-    "Controles:",
-    "Seleção para cima:",
-    "Seleção para a esquerda:",
-    "Seleção para baixo:",
-    "Seleção para a direita:",
-    "Mochila:",
-    "Tela do personagem:",
-    "Ação:",
-    "Mapa:",
-    "Tela do pet:",
-    "Menu de quests:",
-    "Menu de dicas:",
-    "Montar:",
-    "Tenda:",
-    "Escavação:",
-    "Bestiário:"
-  ],
-
-  "mensagem das placas": [
-    "Bem vindo à cidade dos cavaleiros! Ao sul fica a cidade dos ladrões. Ao sudoeste fica a cidade dos magos. Ao leste fica a cidade dos arqueiros. Ao nordeste fica a cidade dos animais.",
-    "Bem vindo à cidade dos magos! Ao oeste fica a cidade dos ladrões. Ao noroeste fica a cidade dos cavaleiros. Ao norte ficam as cidades dos arqueiros e dos animais.",
-    "Bem vindo à cidade dos arqueiros! Ao sudoeste fica a cidade dos ladrões. Ao oeste fica a cidade dos cavaleiros. Ao sul fica a cidade dos magos. Ao norte fica a cidade dos animais.",
-    "Bem vindo à cidade dos animais! Ao sudoeste ficam as cidades dos ladrões e dos cavaleiros. Ao sul ficam as cidades dos magos e dos arqueiros.",
-    "Bem vindo à cidade dos ladrões! Ao norte fica a cidade dos cavaleiros. Ao leste fica a cidade dos magos. Ao nordeste ficam as cidades dos arqueiros e dos animais."
-  ],
-
-  "mensagens da janela de forja":
-  [
-    "Selecione o equipamento",
-    "O equipamento já está no nível máximo!",
-    "Você precisa de uma runa apropriada!",
-    "Você precisa de mais ouro!",
-    "Item forjado!",
-    "Essa não! A forja não funcionou!"
-  ],
-
-  "propriedades dos atributos especiais": [
-    "Chance do efeito",
-    "Ataque",
-    "Resistência",
-    "Básico",
-    "Bônus",
-    "Dano do efeito",
-    "Duração"
-  ],
-
-  "barra de magias": [
-    "Magias"
-  ],
-
-  "janela do jogador": [
-    "Basic.",
-    "Espec.",
-    "Estat."
+  "pterodactile": [
+    "Alto lá, viajante! Nessa terra há um dragão!",
+    "Pq estou te dizendo isso? Pq sou um dinossauro, é claro, e dinossauros são legais!"
   ],
 
   "proClasses": [
@@ -185,9 +92,10 @@
     "Mercenário"
   ],
 
-  "pterodactile": [
-    "Alto lá, viajante! Nessa terra há um dragão!",
-    "Pq estou te dizendo isso? Pq sou um dinossauro, é claro, e dinossauros são legais!"
+  "janela do jogador": [
+    "Basic.",
+    "Espec.",
+    "Estat."
   ],
 
   "estatísticas do jogador": [
@@ -221,45 +129,21 @@
     "mágico"
   ],
 
-
-  "Menu de quest": [
-    "Quests",
-    "Criaturas",
-    "Itens"
+  "mensagens da janela de forja":
+  [
+    "Selecione o equipamento",
+    "O equipamento já está no nível máximo!",
+    "Você precisa de uma runa apropriada!",
+    "Você precisa de mais ouro!",
+    "Item forjado!",
+    "Essa não! A forja não funcionou!"
   ],
 
-
-  "Nomes dos continentes": [
-    "Floresta",
-    "Caverna",
-    "Ilha",
-    "Vulcão",
-    "Terra das neves",
-    "Especial"
-  ],
-
-
-  "Tesouros": [
-    "Parabéns, você coletou um tesouro!",
-    "Você obteve:"
-  ],
-
-
-  "Coleta": [
-    "Coletando",
-    "frutinha",
-    "erva",
-    "madeira",
-    "metal",
-    "Você coletou",
-    "Tente novamente!",
-    "Você precisa aumentar seu nível de coleta para coletar aqui!"
-  ],
-
-
-  "Vitória": [
-    "Parabéns, você passou de nível!",
-    "Parabéns, você venceu!",
-    "Você obteve:"
-  ]
+  "mensagem das placas": [
+    "Bem vindo à cidade dos cavaleiros! Ao sul fica a cidade dos ladrões. Ao sudoeste fica a cidade dos magos. Ao leste fica a cidade dos arqueiros. Ao nordeste fica a cidade dos animais.",
+    "Bem vindo à cidade dos magos! Ao oeste fica a cidade dos ladrões. Ao noroeste fica a cidade dos cavaleiros. Ao norte ficam as cidades dos arqueiros e dos animais.",
+    "Bem vindo à cidade dos arqueiros! Ao sudoeste fica a cidade dos ladrões. Ao oeste fica a cidade dos cavaleiros. Ao sul fica a cidade dos magos. Ao norte fica a cidade dos animais.",
+    "Bem vindo à cidade dos animais! Ao sudoeste ficam as cidades dos ladrões e dos cavaleiros. Ao sul ficam as cidades dos magos e dos arqueiros.",
+    "Bem vindo à cidade dos ladrões! Ao norte fica a cidade dos cavaleiros. Ao leste fica a cidade dos magos. Ao nordeste ficam as cidades dos arqueiros e dos animais."
+  ]  
 }
