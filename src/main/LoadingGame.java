@@ -125,48 +125,44 @@ public abstract class LoadingGame
 		switch (step)
 		{
 			case 1:
-				logInitializationTime("text", initialStepLoadingTime);
-				return;
-
-			case 2:
                 BuffData.createBuffs() ;
                 BuffData.createNerfs() ;
                 Spell.create(language) ;
 				logInitializationTime("spells", initialStepLoadingTime);
 				return;
 
-			case 3:
+			case 2:
 				Item.load(language);
 				logInitializationTime("items", initialStepLoadingTime);
 				return;
 
-			case 4:
+			case 3:
 				CreatureData.create(Game.getDifficultLevel()) ;
 				logInitializationTime("creature types", initialStepLoadingTime);
 				return;
 
-			case 5:
+			case 4:
 				Recipe.load(Item.getAllItems());
 				logInitializationTime("recipes", initialStepLoadingTime);
 				return;
 
-			case 6:
+			case 5:
                 NPC.loadJobMenus(language) ;
                 NPCData.createNPCs() ;
 				logInitializationTime("npc types", initialStepLoadingTime);
 				return;
 
-			case 7:
+			case 6:
 				Building.load() ;
 				logInitializationTime("building types", initialStepLoadingTime);
 				return;
 
-			case 8:
+			case 7:
 				Quest.create(language) ;
 				logInitializationTime("quests", initialStepLoadingTime);
 				return;
 
-			case 9:
+			case 8:
 				CityMap.load() ;
 				FieldMap.load();
 				SpecialMap.load(Item.getAllItems());
