@@ -2,6 +2,7 @@ package main;
 
 import java.awt.Point;
 
+import Buildings.Sign;
 import NPC.NPC;
 import components.Quest;
 import graphics.Align;
@@ -68,6 +69,7 @@ public class Settings
             language = Game.getLanguages().get((Game.getLanguages().indexOf(language) + 1) % Game.getLanguages().size()) ;
 
             // TODO incluir demais textos
+            Sign.updateText(language) ;
             NPC.updateText(language) ;
             Quest.updateText(language) ;
         }

@@ -182,6 +182,10 @@ public abstract class LoadingGame
         Map<String, String> text = new LinkedHashMap<>() ;
         JSONObject textData = Util.readJsonObject(Path.DADOS + "/" + language + "/" + category + ".json") ;
 
+        if (textData == null) { Log.error("Arquivo " + category + " não encontrado para a linguagem " + language + "! Será usada a linguagem padrão.") ;}
+
+        textData = Util.readJsonObject(Path.DADOS + "/" + Game.getLanguageDefault() + "/" + category + ".json") ;
+
         for (Object entrySet : textData.entrySet())
         {
             Map.Entry<String, String> entry = (Map.Entry<String, String>) entrySet ;
