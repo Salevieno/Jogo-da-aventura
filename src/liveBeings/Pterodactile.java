@@ -1,7 +1,6 @@
 package liveBeings;
 
 import java.util.List;
-import java.util.Map;
 
 import animations.PterodactileAnimation;
 import main.Game;
@@ -10,10 +9,10 @@ import main.LoadingGame;
 public class Pterodactile
 {
     private static final List<String> TEXT_KEYS = List.of("n7wu4d","j6cop3");
-    private static final Map<String, String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "pterodactyl") ;
+    private static final List<String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "pterodactyl", TEXT_KEYS) ;
   
-    public static void speak()
+    public static void speak() // proTODO
     {
-        PterodactileAnimation.start(new String[] {TEXT.get(TEXT_KEYS.get(0)), TEXT.get(TEXT_KEYS.get(1))});
+        PterodactileAnimation.start(TEXT.toArray(new String[0]));
     }
 }

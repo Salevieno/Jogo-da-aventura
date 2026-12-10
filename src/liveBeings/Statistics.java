@@ -46,7 +46,7 @@ public class Statistics
 	private int highestMagDamageInflicted ;
 
     private static final List<String> TEXT_KEYS = List.of("gl2jbk","sh8pwx","kw2n5k","63xab8","v2aqwb","c0u9ol","aryni3","hzpli3","agfw51","3pca6u","a3pt2q","l1pujz","qwkq7e","x39fw9","0gfgki","cwi4ks","5icgxk","adteoy","zf6kcr","g4yyk7","3yf7lk","vmyuwg","eubcyp","1g8rrh","rmnox2","5eg66d","hpl3rd","3yo152");
-    private static final Map<String, String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "playerStatistics") ;
+    private static final List<String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "playerStatistics", TEXT_KEYS) ;
 
 	public void incNumberPhyAtk() { numberPhyAtk += 1 ;}
 	public void incNumberMagAtk() { numberMagAtk += 1 ;}
@@ -172,7 +172,7 @@ public class Statistics
 		Map<String, Double> allStats = allStatistics() ;
 		for (int i = 0 ; i <= 11 - 1; i += 1)
 		{
-			numberStats.put(TEXT.get(TEXT_KEYS.get(i)), (Integer) (int) (double) allStats.get(TEXT.get(TEXT_KEYS.get(i)))) ;
+			numberStats.put(TEXT.get(i), (Integer) (int) (double) allStats.get(TEXT.get(i))) ;
 		}
 		
 		return numberStats ;
@@ -184,7 +184,7 @@ public class Statistics
 		Map<String, Double> allStats = allStatistics() ;
 		for (int i = 11 ; i <= TEXT.size() - 2 - 1; i += 1)
 		{
-			damageStats.put(TEXT.get(TEXT_KEYS.get(i)), allStats.get(TEXT.get(TEXT_KEYS.get(i)))) ;
+			damageStats.put(TEXT.get(i), allStats.get(TEXT.get(i))) ;
 		}
 		
 		return damageStats ;
@@ -196,7 +196,7 @@ public class Statistics
 		Map<String, Double> allStats = allStatistics() ;
 		for (int i = TEXT.size() - 2 ; i <= TEXT.size() - 1; i += 1)
 		{
-			maxStats.put(TEXT.get(TEXT_KEYS.get(i)), allStats.get(TEXT.get(TEXT_KEYS.get(i)))) ;
+			maxStats.put(TEXT.get(i), allStats.get(TEXT.get(i))) ;
 		}
 		
 		return maxStats ;
@@ -213,11 +213,11 @@ public class Statistics
 			{
 				if (fields[i].getType().equals(int.class))
 				{
-					allStats.put(TEXT.get(TEXT_KEYS.get(i)), (Double) (double) (int) (Integer) fields[i].get(this)) ;
+					allStats.put(TEXT.get(i), (Double) (double) (int) (Integer) fields[i].get(this)) ;
 				}
 				else
 				{
-					allStats.put(TEXT.get(TEXT_KEYS.get(i)), (Double) fields[i].get(this)) ;
+					allStats.put(TEXT.get(i), (Double) fields[i].get(this)) ;
 				}
 			}
 			catch (IllegalArgumentException e) { e.printStackTrace() ;}

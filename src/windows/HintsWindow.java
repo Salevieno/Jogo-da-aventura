@@ -3,7 +3,6 @@ package windows;
 import java.awt.Image;
 import java.awt.Point;
 import java.util.List;
-import java.util.Map;
 
 import graphics.Align;
 import graphics.Scale;
@@ -35,7 +34,7 @@ public class HintsWindow extends GameWindow
 	private static final Image IMAGE = ImageLoader.loadImage(Path.WINDOWS_IMG + "Hints.png") ;
 
     private static final List<String> TEXT_KEYS = List.of("mugjoy","y6zu9h","bgoj7a","y4zsgb","zg4tys","75ve4z","qlopmb","8tw0uz","s245hw","qgjatm","uy8x84","dmd8dj","a4nia4","5qmpdd","jb92ja","4w1plc","1q2q3t","itggj3","9qa9rr","rqv0xh","o2x4g3","ertqas","5f9pxj");
-    private static final Map<String, String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "hintsWindow") ;
+    private static final List<String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "hintsWindow", TEXT_KEYS) ;
 
 	public HintsWindow()
 	{
@@ -85,11 +84,11 @@ public class HintsWindow extends GameWindow
 		numberPages = TEXT.size() - 6 ;
 		
 		GamePanel.getDP().drawImage(image, topLeftPos, 0, Scale.unit, Align.topLeft, stdOpacity) ;		
-		GamePanel.getDP().drawText(textPos0, Align.center, TEXT.get(TEXT_KEYS.get(0)), SUBTITLE_FONT, Palette.colors[0]) ;
-		GamePanel.getDP().drawText(textPos1, Align.topLeft, TEXT.get(TEXT_KEYS.get(1)), SUBTITLE_FONT, Palette.colors[0]) ;
-		GamePanel.getDP().drawText(textPos2, Align.topRight, TEXT.get(TEXT_KEYS.get(2)), SUBTITLE_FONT, Palette.colors[0]) ;
-		GamePanel.getDP().drawText(textPos3, Align.center, TEXT.get(TEXT_KEYS.get(3)), SUBTITLE_FONT, Palette.colors[0]) ;
-		Draw.fitText(textPos4, sy, Align.topLeft, TEXT.get(TEXT_KEYS.get(page + 4)), SUBTITLE_FONT, maxTextLength, Palette.colors[0]) ;
+		GamePanel.getDP().drawText(textPos0, Align.center, TEXT.get(0), SUBTITLE_FONT, Palette.colors[0]) ;
+		GamePanel.getDP().drawText(textPos1, Align.topLeft, TEXT.get(1), SUBTITLE_FONT, Palette.colors[0]) ;
+		GamePanel.getDP().drawText(textPos2, Align.topRight, TEXT.get(2), SUBTITLE_FONT, Palette.colors[0]) ;
+		GamePanel.getDP().drawText(textPos3, Align.center, TEXT.get(3), SUBTITLE_FONT, Palette.colors[0]) ;
+		Draw.fitText(textPos4, sy, Align.topLeft, TEXT.get(page + 4), SUBTITLE_FONT, maxTextLength, Palette.colors[0]) ;
 		
 		drawNavigationButtons(buttonsPos, size.width, SUBTITLE_FONT, page, numberPages - 1, stdOpacity) ;
 	}

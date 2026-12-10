@@ -190,6 +190,13 @@ public abstract class LoadingGame
 
         return text ;
     }
+
+    public static List<String> loadText(String language, String category, List<String> keysInOrder)
+    {
+        Map<String, String> text = loadText(language, category) ;
+
+        return keysInOrder.stream().map(text::get).toList() ;
+    }
 	
 	protected static void display(Point mousePos)
 	{
