@@ -96,11 +96,11 @@ public class CreatureAttributesWindow extends AttributesWindow
 		userImage.display(GamePanel.getDP(), userPos, Align.center, imageScale) ;
 
 		GamePanel.getDP().drawText(namePos, Align.center, creature.getName(), namefont, Palette.colors[0]) ;		
-		GamePanel.getDP().drawText(levelPos, Align.center, ATT_TEXT.get(0) + ": " + creature.getLevel(), font, Palette.colors[6]) ;
+		GamePanel.getDP().drawText(levelPos, Align.center, attText.get(0) + ": " + creature.getLevel(), font, Palette.colors[6]) ;
 		
 		// attributes
-		String lifeText = ATT_TEXT.get(1) + ": " + Util.round(creature.getPA().getLife().getCurrentValue(), 1) ;
-		String mpText = ATT_TEXT.get(2) + ": " + Util.round(creature.getPA().getMp().getCurrentValue(), 1) ;
+		String lifeText = attText.get(1) + ": " + Util.round(creature.getPA().getLife().getCurrentValue(), 1) ;
+		String mpText = attText.get(2) + ": " + Util.round(creature.getPA().getMp().getCurrentValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, font, Palette.colors[6]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, font, Palette.colors[5]) ;
 				

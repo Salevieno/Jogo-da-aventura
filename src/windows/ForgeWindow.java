@@ -45,7 +45,7 @@ public class ForgeWindow extends GameWindow
 	private static final int QTD_ITEMS_ON_PAGE = 10 ;
 	private static final Image IMAGE = ImageLoader.loadImage(Path.WINDOWS_IMG + "Forge.png") ;
     private static final List<String> TEXT_KEYS = List.of("2d84iv","a26hf1","ujpoy5","egmk4p","nfusj5","ig9aut");
-    private static final List<String> TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "forgeWindowMessages", TEXT_KEYS) ;
+    private static List<String> text = LoadingGame.loadText(Game.getLanguageDefault(), "forgeWindowMessages", TEXT_KEYS) ;
 
 	public ForgeWindow()
 	{
@@ -70,7 +70,7 @@ public class ForgeWindow extends GameWindow
 		this.bag = null ;
 		this.itemsForForge = new ArrayList<>() ;
 		this.itemsOnPage = new ArrayList<>() ;
-		this.message = TEXT.get(0) ;
+		this.message = text.get(0) ;
 		this.item = 0 ;
 	}
 
@@ -94,9 +94,14 @@ public class ForgeWindow extends GameWindow
 		}
 	}
 
+    public static void updateText(String language)
+    {
+        text = LoadingGame.loadText(language, "forgeWindowMessages", TEXT_KEYS) ;
+    }
+
 	private void displayMessage(int i)
 	{
-		message = TEXT.get(i) ;
+		message = text.get(i) ;
 		Point pos = Util.translate(topLeftPos, 0, - 30) ;
 		MessageAnimation.start(pos, message, Palette.colors[0]) ;
 	}
@@ -215,7 +220,7 @@ public class ForgeWindow extends GameWindow
 	{
 		GamePanel.getDP().drawImage(image, topLeftPos, Scale.unit, Align.topLeft, stdOpacity) ;		
 		GamePanel.getDP().drawText(titlePos, Align.center, name, TITLE_FONT, Palette.colors[1]) ;
-		GamePanel.getDP().drawText(messagePos, Align.center, TEXT.get(0), STD_FONT, STD_COLOR) ;
+		GamePanel.getDP().drawText(messagePos, Align.center, text.get(0), STD_FONT, STD_COLOR) ;
 		
 		for (int i = 0 ; i <= itemsOnPage.size() - 1 ; i += 1)
 		{

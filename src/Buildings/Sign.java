@@ -42,9 +42,7 @@ public class Sign
 
     public static void updateText(String language)
     {
-        System.out.println(language);
         text = LoadingGame.loadText(language, "signMessages", TEXT_KEYS) ;
-        System.out.println(text);
     }
 
 	private void displaySignMessage()

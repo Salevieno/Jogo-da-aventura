@@ -95,7 +95,7 @@ public class PetAttributesWindow extends AttributesWindow
 		userImage.display(GamePanel.getDP(), userPos, Align.center) ;
 		
 		GamePanel.getDP().drawText(namePos, Align.center, pet.getName(), namefont, Palette.colors[0]) ;		
-		GamePanel.getDP().drawText(levelPos, Align.center, ATT_TEXT.get(0) + ": " + pet.getLevel(), font, Palette.colors[7]) ;
+		GamePanel.getDP().drawText(levelPos, Align.center, attText.get(0) + ": " + pet.getLevel(), font, Palette.colors[7]) ;
 		
 		//	Equips
 		if (pet.getEquip() != null)
@@ -109,8 +109,8 @@ public class PetAttributesWindow extends AttributesWindow
 		}
 
 		// attributes
-		String lifeText = ATT_TEXT.get(1) + ": " + Util.round(pet.getPA().getLife().getCurrentValue(), 1) ;
-		String mpText = ATT_TEXT.get(2) + ": " + Util.round(pet.getPA().getMp().getCurrentValue(), 1) ;
+		String lifeText = attText.get(1) + ": " + Util.round(pet.getPA().getLife().getCurrentValue(), 1) ;
+		String mpText = attText.get(2) + ": " + Util.round(pet.getPA().getMp().getCurrentValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, font, Palette.colors[7]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, font, Palette.colors[20]) ;
 				
@@ -122,7 +122,7 @@ public class PetAttributesWindow extends AttributesWindow
 			GamePanel.getDP().drawImage(ATT_ICONS[i], Util.translate(attPos.get(i), -15, 0), Scale.unit, Align.center) ;
 			GamePanel.getDP().drawText(attPos.get(i), Align.centerLeft, attValue, font, Palette.colors[0]) ;
 		}
-		String critValue = ATT_TEXT.get(9) + ": " + Util.round(100 * pet.getBA().TotalCritAtkChance(), 1) + "%" ;
+		String critValue = attText.get(9) + ": " + Util.round(100 * pet.getBA().TotalCritAtkChance(), 1) + "%" ;
 		GamePanel.getDP().drawImage(CRIT_ICON, Util.translate(initialAttPos, -15, 72), Scale.unit, Align.center) ;
 		GamePanel.getDP().drawText(critPos, Align.centerLeft, critValue, font, Palette.colors[7]) ;
 	}

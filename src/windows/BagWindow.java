@@ -69,7 +69,7 @@ public class BagWindow extends GameWindow
     private static final Dimension TAB_SIZE = Util.getSize(TAB_IMAGE) ;
     private static final Dimension SLOT_SIZE = Util.getSize(SLOT_IMAGE) ;
     private static final List<String> MENU_KEYS = List.of("n9cf7e","sdy2xv","r7kqa1","qqyvgk","0edt0w","hvzddf","n5atfn","idos7m","23cfyr","p7u6wu");
-    private static final List<String> BAG_MENU_NAMES = LoadingGame.loadText(Game.getLanguageDefault(), "bagMenus", MENU_KEYS) ;
+    private static List<String> menuNames = LoadingGame.loadText(Game.getLanguageDefault(), "bagMenus", MENU_KEYS) ;
 
     public BagWindow()
 	{
@@ -124,6 +124,11 @@ public class BagWindow extends GameWindow
     protected void onUpdate()
     {
 
+    }
+
+    public static void updateText(String language)
+    {
+        menuNames = LoadingGame.loadText(language, "bagMenus", MENU_KEYS) ;
     }
 
 	public void updateRecentlyUsedItem(Item item)
@@ -509,7 +514,7 @@ public class BagWindow extends GameWindow
 			switchTabOnHover(mousePos, tabPos, i) ;
 
             GamePanel.getDP().drawImage(selected ? TAB_SELECTED_IMAGE : TAB_IMAGE, tabPos, Align.center);
-			GamePanel.getDP().drawText(tabTextPos.get(i), Align.center, BAG_MENU_NAMES.get(i), TITLE_FONT, textColor) ;
+			GamePanel.getDP().drawText(tabTextPos.get(i), Align.center, menuNames.get(i), TITLE_FONT, textColor) ;
 		}
 	}
 

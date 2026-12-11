@@ -27,10 +27,10 @@ public abstract class AttributesWindow extends GameWindow
 	protected static final Image METAL_ICON = ImageLoader.loadImage(Path.WINDOWS_IMG + "attIcons\\" + "MetalIcon.png") ;
     
     private static final List<String> ATT_KEYS = List.of("shq8sm","t5njk7","j85u32","q2nsb0","duae1b","3khf2a","slwrpm","ht6b9i","mblw1y","ieo4kl","x6bdcx","55l7kb","tetbnb","ywvvb6","getyo6","dqosdw","jmevrx","5yook3","zpo05v","n5vv2s");
-    protected static final List<String> ATT_TEXT = LoadingGame.loadText(Game.getLanguageDefault(), "attributes", ATT_KEYS) ;
+    protected static List<String> attText = LoadingGame.loadText(Game.getLanguageDefault(), "attributes", ATT_KEYS) ;
 	protected static final Image[] ATT_ICONS = new Image[] {PHY_ATK_ICON, MAG_ATK_ICON, PHY_DEF_ICON, MAG_DEF_ICON, DEX_ICON, AGI_ICON} ;
 	protected static final Image[] COLLECT_ICONS = new Image[] {HERB_ICON, WOOD_ICON, METAL_ICON} ;
-	
+
 	public AttributesWindow(Image image, int numberTabs, Point topLeftPos)
 	{
 		super("Atributos", topLeftPos, image, 0, numberTabs, 0, 0) ;
@@ -41,6 +41,11 @@ public abstract class AttributesWindow extends GameWindow
 		return new Image[] {LIFE_ICON, MP_ICON, PHY_ATK_ICON, MAG_ATK_ICON, PHY_DEF_ICON, MAG_DEF_ICON, DEX_ICON, AGI_ICON} ;
 	}
 	
+    public static void updateText(String language)
+    {
+        attText = LoadingGame.loadText(language, "attributes", ATT_KEYS) ;
+    }
+
 	@Override
 	public void navigate(String action)
 	{

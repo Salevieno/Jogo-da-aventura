@@ -71,7 +71,7 @@ public abstract class GameMap
 	protected static final Clip MUSIC_FOREST = MusicManager.fileToClip(new File(Path.MUSIC + "floresta.wav").getAbsoluteFile()) ;
 	protected static final Clip MUSIC_SPECIAL = MusicManager.fileToClip(new File(Path.MUSIC + "12-Special.wav").getAbsoluteFile()) ;
 	private static final List<GameMap> ALL = new ArrayList<>() ;
-    private static final String ALL_IS_GOOD = LoadingGame.loadText(Game.getLanguageDefault(), "allIsGood").get("ihrb88").toString() ;
+    private static String allIsGood = LoadingGame.loadText(Game.getLanguageDefault(), "allIsGood").get("ihrb88").toString() ;
 
 	static
 	{
@@ -154,8 +154,13 @@ public abstract class GameMap
 	public List<NPC> getNPCs() {return npcs ;}
 	public List<Building> getBuildings() {return buildings ;}
 	public Map<Item, Double> getDiggingItems() { return diggingItems ;}
-	public static List<GameMap> getAllMaps() { return ALL ;}
 	public abstract Set<Interactable> getInteractables() ;
+	public static List<GameMap> getAllMaps() { return ALL ;}
+
+    public static void updateText(String language)
+    {
+        allIsGood = LoadingGame.loadText(language, "allIsGood").get("ihrb88") ;
+    }
 	public List<NPC> getAllNPCs()
 	{ 
 		List<NPC> allNPCs = new ArrayList<>(npcs);
@@ -440,7 +445,7 @@ public abstract class GameMap
  	{
  		Point pos = new Point(500, 10) ;
  		Font font = new Font(Game.getMainFontName(), Font.BOLD, 13) ;
- 		GamePanel.getDP().drawText(pos, Align.topLeft, 0, ALL_IS_GOOD, font, Palette.colors[19]) ;
+ 		GamePanel.getDP().drawText(pos, Align.topLeft, 0, allIsGood, font, Palette.colors[19]) ;
  	}
 	
  	public void display(Point pos, Align align, Scale scale)

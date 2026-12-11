@@ -8,6 +8,14 @@ import components.Quest;
 import graphics.Align;
 import graphics2.Draw;
 import liveBeings.LiveBeing;
+import liveBeings.Pterodactile;
+import liveBeings.Statistics;
+import maps.GameMap;
+import windows.AttributesWindow;
+import windows.BagWindow;
+import windows.ForgeWindow;
+import windows.HintsWindow;
+import windows.PlayerAttributesWindow;
 
 public class Settings
 {
@@ -69,9 +77,17 @@ public class Settings
             language = Game.getLanguages().get((Game.getLanguages().indexOf(language) + 1) % Game.getLanguages().size()) ;
 
             // TODO incluir demais textos
+            GameMap.updateText(language) ;
+            BagWindow.updateText(language) ;
+            ForgeWindow.updateText(language) ;
+            HintsWindow.updateText(language) ;
+            AttributesWindow.updateText(language) ;
+            PlayerAttributesWindow.updateText(language) ;
             Sign.updateText(language) ;
+            Statistics.updateText(language) ;
             NPC.updateText(language) ;
             Quest.updateText(language) ;
+            Pterodactile.updateText(language) ;
         }
     }
 
