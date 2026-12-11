@@ -251,8 +251,8 @@ public class PlayerAttributesWindow extends AttributesWindow
 	private void displayAttributes()
 	{
         // Vida e mana
-		String lifeText = attText.get(1) + ": " + Util.round(player.getPA().getLife().getTotalValue(), 1) ;
-		String mpText = attText.get(2) + ": " + Util.round(player.getPA().getMp().getTotalValue(), 1) ;
+		String lifeText = attText.get(0) + ": " + Util.round(player.getPA().getLife().getTotalValue(), 1) ;
+		String mpText = attText.get(1) + ": " + Util.round(player.getPA().getMp().getTotalValue(), 1) ;
 		GamePanel.getDP().drawText(lifePos, Align.centerLeft, lifeText, attFont, Palette.colors[7]) ;
 		GamePanel.getDP().drawText(mpPos, Align.centerLeft, mpText, attFont, Palette.colors[19]) ;
 		
@@ -315,11 +315,11 @@ public class PlayerAttributesWindow extends AttributesWindow
 		int bottomRowY = 35 + 261 ;
 		
 		// Titles
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, topRowY), Align.centerLeft, attText.get(10), FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, topRowY), Align.centerLeft, attText.get(11), FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, secondRowY), Align.centerLeft, attText.get(12), FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, secondRowY), Align.centerLeft, attText.get(13), FONT_STD, textColor) ;
-		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, bottomRowY), Align.centerLeft, attText.get(14), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, topRowY), Align.centerLeft, attText.get(9), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, topRowY), Align.centerLeft, attText.get(10), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, secondRowY), Align.centerLeft, attText.get(11), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, rightColX, secondRowY), Align.centerLeft, attText.get(12), FONT_STD, textColor) ;
+		GamePanel.getDP().drawText(Util.translate(topLeftPos, leftColX, bottomRowY), Align.centerLeft, attText.get(13), FONT_STD, textColor) ;
 
 		// att values
 		Point stunValuesPos = Util.translate(topLeftPos, leftColX, 56) ;
