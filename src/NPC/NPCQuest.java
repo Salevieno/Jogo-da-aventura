@@ -1,7 +1,6 @@
 package NPC;
 
 import java.awt.Point;
-import java.util.List;
 
 import animations.MessageAnimation;
 import components.Quest;
@@ -13,9 +12,9 @@ import screen.Screen;
 public class NPCQuest extends NPC
 {
     private final int questID ;
-    public NPCQuest(String name, Point pos, List<NPCMenu> menus, int questID)
+    public NPCQuest(String name, Point pos, int questID)
     {
-        super(NPCJobs.questExp, name, pos, menus);
+        super(NPCJobs.questExp, name, pos);
 
         this.questID = questID ;
     }

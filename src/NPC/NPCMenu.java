@@ -23,7 +23,7 @@ public class NPCMenu
 
     protected void setSpeech(String speech) { this.speech = speech ;}
 
-    protected void setOptionsText(List<String> options)
+    protected void setOptions(List<String> options)
     {
         if (options == null || this.options == null) { Log.warn("Opções nulas ao tentar setar opções de menu de NPC. Recebeu " + options + " e possuia " + this.options) ; return ;}
         if (options.size() != this.options.size()) { Log.warn("Qtd. de opções inválida ao tentar setar opções de menu de NPC. Recebeu " + options.size() + " e esperava " + this.options.size()) ; return ;}
@@ -32,5 +32,17 @@ public class NPCMenu
         {
             this.options.set(i, options.get(i)) ;
         }
+    }
+
+    public void updateText(String speech, List<String> options)
+    {
+        setSpeech(speech) ;
+        setOptions(options) ;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "NPCMenu [speech=" + speech + ", options=" + options + "]";
     }
 }

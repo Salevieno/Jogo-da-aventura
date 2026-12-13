@@ -1,7 +1,6 @@
 package NPC;
 
 import java.awt.Point;
-import java.util.List;
 
 import liveBeings.Pet;
 import liveBeings.Player;
@@ -10,9 +9,9 @@ import main.Game;
 public class NPCMaster extends NPC
 {
 
-    public NPCMaster(String name, Point pos, List<NPCMenu> menus)
+    public NPCMaster(String name, Point pos)
     {
-        super(NPCJobs.master, name, pos, menus);
+        super(NPCJobs.master, name, pos);
     }
 
 	protected void onEndInteraction()

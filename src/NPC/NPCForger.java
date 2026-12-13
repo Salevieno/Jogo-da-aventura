@@ -2,7 +2,6 @@ package NPC;
 
 import java.awt.Image;
 import java.awt.Point;
-import java.util.List;
 
 import liveBeings.Pet;
 import liveBeings.Player;
@@ -15,9 +14,9 @@ public class NPCForger extends NPC
 
 	private static final Image FORGE_DESK_IMAGE = ImageLoader.loadImage(Path.NPC_IMG + "Forge.png") ;
 
-    public NPCForger(String name, Point pos, List<NPCMenu> menus)
+    public NPCForger(String name, Point pos)
     {
-        super(NPCJobs.forger, name, pos, menus, FORGE_DESK_IMAGE, new ForgeWindow());
+        super(NPCJobs.forger, name, pos, FORGE_DESK_IMAGE, new ForgeWindow());
     }
 
 	protected void onEndInteraction() { }

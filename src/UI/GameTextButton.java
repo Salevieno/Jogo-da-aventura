@@ -78,13 +78,17 @@ public class GameTextButton extends GameButton
     public GameTextButton(Point pos, Align alignment, String name, Dimension size, String text, Image image, Image selectedImage, ButtonFunction action, GameSound soundOnHover)
     {
         super(pos, alignment, name, image, selectedImage, action, soundOnHover);
+        
+        // optionalTODO seria muito bom substituir esse código por updateText, porém updateText usa GamePanel, que ainda não foi inicializado aqui.
+        // Tem dois métodos pra calcular tamanho de texto, um no Util e outro no GamePanel. Por que não manter tudo no Util?
         Dimension textSize = Util.calcTextSize(text, FONT) ;
         this.minSize = new Dimension(textSize.width + PADDING, textSize.height + PADDING) ;
         this.size = new Dimension(Math.max(size.width, minSize.width), Math.max(size.height, minSize.height)) ;
         resize(size) ;
 		this.topLeft = UtilAlignment.getTopLeft(pos, alignment, size) ;
-        updatePositions(topLeft) ;
+        updatePositions(topLeft, size) ;
         this.text = text ;
+
         ALL.add(this) ;
     }
 
@@ -139,7 +143,7 @@ public class GameTextButton extends GameButton
         return stretchedImage;
     }
 
-    private void updatePositions(Point topLeftPos)
+    private void updatePositions(Point topLeftPos, Dimension size)
     {
         this.positions = List.of(
             topLeftPos,
@@ -155,7 +159,7 @@ public class GameTextButton extends GameButton
         this.center = new Point(topLeftPos.x + size.width / 2, topLeftPos.y + size.height / 2) ;
     }
 
-    public void displayStdTextButton()
+    private void displayStdTextButton()
     {
         List<Image> displayedImages = boxStretched ;
         if (!isActive)
@@ -200,7 +204,7 @@ public class GameTextButton extends GameButton
     public void setTopLeftPos(Point topLeftPos)
     {
         this.topLeft = topLeftPos ;
-        updatePositions(topLeftPos) ;
+        updatePositions(topLeftPos, size) ;
     }
     public void setText(String text) { this.text = text ;}
     public static void updateAllTextSize()
@@ -212,7 +216,17 @@ public class GameTextButton extends GameButton
             btn.resize(btn.size) ;
         });
     }
-    public void resize(Dimension size)
+
+    public void updateText(String text)
+    {
+        Dimension textSize = GamePanel.calcTextSize(text, FONT) ;
+        this.minSize = new Dimension(textSize.width + PADDING, textSize.height + PADDING) ;
+        resize(textSize) ;
+        updatePositions(topLeft, size) ;
+        setText(text) ;
+    }
+
+    private void resize(Dimension size)
     {
         if (size.width < minSize.width)
         {
@@ -222,13 +236,14 @@ public class GameTextButton extends GameButton
         {
             size.height = minSize.height ;
         }
+        this.size = size ;
 
-        this.boxStretched = getStrecthedImages(BOX_IMGS) ;
-        this.boxSelectedStretched = getStrecthedImages(BOX_SELECTED_IMGS) ;
-        this.boxInactiveStretched = getStrecthedImages(BOX_INACTIVE_IMGS) ;
+        this.boxStretched = strecthImages(BOX_IMGS) ;
+        this.boxSelectedStretched = strecthImages(BOX_SELECTED_IMGS) ;
+        this.boxInactiveStretched = strecthImages(BOX_INACTIVE_IMGS) ;
     }
 
-    private List<Image> getStrecthedImages(List<Image> originalImages)
+    private List<Image> strecthImages(List<Image> originalImages)
     {
         return List.of(
             originalImages.get(0),
@@ -241,6 +256,5 @@ public class GameTextButton extends GameButton
             stretchImage(originalImages.get(7), size.width - 2 * EDGE_SIZE, originalImages.get(7).getHeight(null)),
             stretchImage(originalImages.get(8), size.width - 2 * EDGE_SIZE, size.height - 2 * EDGE_SIZE)
         ) ;
-    }
-    
+    }    
 }

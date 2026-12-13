@@ -147,8 +147,8 @@ public abstract class LoadingGame
 				return;
 
 			case 5:
-                NPC.loadJobMenus(language) ;
                 NPCData.createNPCs() ;
+                NPC.updateText(language) ;
 				logInitializationTime("npc types", initialStepLoadingTime);
 				return;
 

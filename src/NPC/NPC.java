@@ -1,12 +1,12 @@
 package NPC ;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image ;
 import java.awt.Point;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,8 +58,8 @@ public abstract class NPC implements Interactable
 	protected static final Color STD_SELECTED_COLOR = Palette.colors[18] ;
 	protected static final Map<NPCJobs, List<NPCMenu>> JOB_MENUS = new HashMap<>() ;
 	private static final List<NPC> ALL = new ArrayList<>() ;
-	
-	public NPC(NPCJobs job, String name, Point pos, List<NPCMenu> menus, Image desk, GameWindow window)
+
+	public NPC(NPCJobs job, String name, Point pos, Image desk, GameWindow window)
 	{
 		this.id = ALL.size() ;
 		this.job = job ;
@@ -67,7 +67,7 @@ public abstract class NPC implements Interactable
 		this.pos = pos ;
 		this.selOption = 0 ;
 		this.currentMenuID = 0 ;
-		this.menus = menus ;
+		this.menus = createMenus(job) ;
 		this.isInteracting = false ;
 		this.desk = desk ;
 		this.menuButtons = createMenuButtons(this, menus, job) ;
@@ -77,15 +77,15 @@ public abstract class NPC implements Interactable
 		this.colliders = List.of(new Collider(pos)) ;
 		ALL.add(this) ;
 	}
-	
-	public NPC(NPCJobs job, String name, Point pos, List<NPCMenu> menus, GameWindow window)
+
+	public NPC(NPCJobs job, String name, Point pos, GameWindow window)
 	{
-		this(job, name, pos, menus, null, window) ;
+		this(job, name, pos, null, window) ;
 	}
-	
-	public NPC(NPCJobs job, String name, Point pos, List<NPCMenu> menus)
+
+	public NPC(NPCJobs job, String name, Point pos)
 	{
-		this(job, name, pos, menus, null, null) ;
+		this(job, name, pos, null, null) ;
 	}
 
 	public void setPos(Point pos)
@@ -111,9 +111,25 @@ public abstract class NPC implements Interactable
 	public List<NPCMenu> getMenus() { return menus ;}
 	public List<Collider> getColliders() { return colliders ;}
 	public void setName(String name) { this.name = name ;}
-	
-	public boolean isInteracting() { return isInteracting ;}
 
+	public boolean isInteracting() { return isInteracting ;}
+	public void startInteraction()
+	{
+		isInteracting = true ;
+		resetMenu() ;
+	}
+	public void endInteraction()
+	{
+		menuButtons.get(menus.get(currentMenuID)).forEach(GameTextButton::deactivate) ;
+		isInteracting = false ;
+		if (window != null && window.isOpen())
+		{
+			Game.getPlayer().switchOpenClose(window) ;
+		}
+
+		onEndInteraction() ;
+	}
+		
 	private void goToMenu(int menuID)
 	{
 		if (menuID == -1)
@@ -127,24 +143,7 @@ public abstract class NPC implements Interactable
 		menuButtons.get(menus.get(currentMenuID)).forEach(GameTextButton::activate) ;
 	}
 	private void resetMenu() { goToMenu(0) ;}
-	public void startInteraction()
-	{
-		isInteracting = true ;
-		resetMenu() ;
-	}
 
-	public void endInteraction()
-	{
-		menuButtons.get(menus.get(currentMenuID)).forEach(GameTextButton::deactivate) ;
-		isInteracting = false ;
-		if (window != null && window.isOpen())
-		{
-			Game.getPlayer().switchOpenClose(window) ;
-		}
-
-		onEndInteraction() ;
-	}
-		
 	public static boolean actionIsForward(String action) { return action.equals("Enter") | action.equals("LeftClick") ;}
     public static Map<NPCJobs, List<NPCMenu>> getJobMenus() { return JOB_MENUS ;}
 	public static List<NPC> getAll() { return ALL ;}
@@ -223,37 +222,60 @@ public abstract class NPC implements Interactable
 		}
 		
 	}
+    public static List<NPCMenu> createMenus(NPCJobs job)
+	{
+        List<NPCMenu> npcMenus = new ArrayList<>() ;
+        for (int i = 0 ; i <= job.getDestination().size() - 1 ; i += 1)
+        {
+            List<String> newOptions = new ArrayList<>(Collections.nCopies(job.getDestination().get(i).size(), "")) ;
+
+            npcMenus.add(new NPCMenu("", newOptions)) ;
+        }
+
+        return npcMenus ;
+    }
 
 	@SuppressWarnings("unchecked")
-	public static void loadJobMenus(String language)
+	public static void updateText(String language)
 	{
 		List<JSONObject> jobMenus = (List<JSONObject>) Util.readJsonArray(Path.DADOS + language + "/NPCJobMenus.json") ;
         for (JSONObject jobMenu : jobMenus)
         {
 			int jobId = ((Long) jobMenu.get("job")).intValue();
-			List<JSONObject> menusData = (List<JSONObject>) jobMenu.get("menus");
-            List<NPCMenu> menus = new ArrayList<>() ;
-            for (JSONObject menuData : menusData)
+            NPCJobs job = NPCJobs.getByID(jobId) ;
+            
+            List<NPC> npcWithJob = ALL.stream().filter(npc -> job.equals(npc.getJob())).toList() ;
+            List<JSONObject> menusData = (List<JSONObject>) jobMenu.get("menus");
+            for (int i = 0 ; i <= menusData.size() - 1 ; i += 1)
             {
+                JSONObject menuData = menusData.get(i) ;
                 String speech = (String) menuData.get("fala");
                 List<String> options = (List<String>) menuData.getOrDefault("opcoes", new ArrayList<>());
-                NPCMenu menu = new NPCMenu(speech, options);
-                menus.add(menu);
+
+                for (NPC npc : npcWithJob)
+                {
+                    NPCMenu menu = npc.getMenus().get(i) ;
+                    menu.updateText(speech, options) ;
+
+                    List<GameTextButton> buttons = npc.menuButtons.get(menu) ;
+
+                    for (int j = 0 ; j <= options.size() - 1 ; j += 1)
+                    {
+                        buttons.get(j).updateText(options.get(j)) ;
+                    }
+                }
             }
-            JOB_MENUS.put(NPCJobs.getByID(jobId), menus) ;
         }
     }
 
-    private static GameTextButton createMenuButton(NPC npc, NPCMenu menu, int optionIndex, int destinationMenu)
+    private static GameTextButton createMenuButton(NPC npc, int optionIndex, int destinationMenu)
     {
-        String text = menu.getOptions().get(optionIndex) ;
-        GameTextButton button = new GameTextButton(new Point(0, 0), Align.topLeft, text, text, () -> {
+        String text = "" ;
+        GameTextButton button = new GameTextButton(new Point(0, 0), Align.topLeft, npc.getJob().toString() + text, text, () -> {
             npc.updateSelectedOption(optionIndex) ;
             npc.act(Game.getPlayer(), Game.getPet(), Game.getPlayer().getCurrentAction());
             npc.goToMenu(destinationMenu) ;
         }) ;
-        Dimension textSize = GamePanel.calcTextSize(text, new Font(Game.getMainFontName(), Font.BOLD, 17)) ;
-        button.resize(textSize);
         button.deactivate() ;
         return button ;
     }
@@ -269,7 +291,7 @@ public abstract class NPC implements Interactable
             {
                 final int optionIndex = j;
                 int destinationMenu = destinationMenus.get(j) ;
-                GameTextButton button = createMenuButton(npc, menus.get(i), optionIndex, destinationMenu);
+                GameTextButton button = createMenuButton(npc, optionIndex, destinationMenu);
                 buttons.add(button) ;
             }
             menuButtons.put(menus.get(i), buttons) ;
@@ -277,25 +299,6 @@ public abstract class NPC implements Interactable
 
         return menuButtons ;
     } 
-
-	@SuppressWarnings("unchecked")
-	public static void updateText(String language)
-	{
-		List<JSONObject> npcList = (List<JSONObject>) Util.readJsonArray(Path.DADOS + language + "/NPCMenus.json");
-		for (int i = 0 ; i <= npcList.size() - 1 ; i += 1)
-		{
-			JSONObject npcData = npcList.get(i) ;
-			NPC npc = ALL.get(i) ;
-			npc.setName((String) npcData.get("nome")) ;
-			List<JSONObject> menusData = (List<JSONObject>) npcData.get("menus");
-			for (int m = 0 ; m <= menusData.size() - 1 ; m += 1)
-			{
-				JSONObject menu = menusData.get(m) ;
-				npc.getMenus().get(m).setSpeech((String) menu.get("fala")) ;
-				npc.getMenus().get(m).setOptionsText((List<String>) menu.get("opcoes")) ;
-			}
-		}
-	}
 
 	@Override
 	public String toString()

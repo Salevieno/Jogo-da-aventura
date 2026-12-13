@@ -11,9 +11,9 @@ import windows.CraftWindow;
 public class NPCCrafter extends NPC
 {
 
-    public NPCCrafter(String name, Point pos, List<NPCMenu> menus, List<Recipe> recipes)
+    public NPCCrafter(String name, Point pos, List<Recipe> recipes)
     {
-        super(NPCJobs.crafter, name, pos, menus, new CraftWindow(recipes));
+        super(NPCJobs.crafter, name, pos, new CraftWindow(recipes));
     }
 
 	protected void onEndInteraction() { }

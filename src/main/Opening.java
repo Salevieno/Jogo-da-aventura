@@ -153,7 +153,7 @@ public abstract class Opening
 
         for (int i = 0 ; i <= buttons.size() - 1 ; i += 1)
         {
-            buttons.get(i).setText(btNames[i]) ;
+            buttons.get(i).setText(btNames[i]) ; // TODO consider using updateText
         }
     }
 

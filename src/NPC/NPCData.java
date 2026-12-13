@@ -17,28 +17,28 @@ public abstract class NPCData
         // Creating city NPCs
         for (int i = 0 ; i <= 5 - 1 ; i += 1) // number cities
         {
-            new NPCCrafter(NPCJobs.alchemist.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.alchemist), Recipe.getAll().subList(0, 40)) ;
-            new NPCBanker(NPCJobs.banker.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.banker)) ;
-            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.citizen)) ;
-            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.citizen)) ;
-            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.citizen)) ;
-            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.citizen)) ;
-            new NPCCrafter(NPCJobs.crafter.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.crafter), Recipe.getAll().subList(58, Recipe.getAll().size())) ;
-            new NPCDoctor(NPCJobs.doctor.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.doctor)) ;
-            new NPCElemental(NPCJobs.elemental.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.elemental)) ;
-            new NPCSeller(NPCJobs.equipsSeller.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.equipsSeller), getEquipsStock(i)) ;
-            new NPCSeller(NPCJobs.itemsSeller.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.itemsSeller), getItemsStock(i)) ;
-            new NPCSeller(NPCJobs.smuggleSeller.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.smuggleSeller), getSmuggleStock(i)) ;
-            new NPCMaster(NPCJobs.master.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.master)) ;
-            new NPCCrafter(NPCJobs.woodcrafter.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.woodcrafter), Recipe.getAll().subList(40, 58)) ;
-            new NPCForger(NPCJobs.forger.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.forger)) ;
-            new NPCSaver(NPCJobs.saver.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.saver)) ;
-            new NPCQuest(NPCJobs.questExp.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.questExp), i) ;
+            new NPCCrafter(NPCJobs.alchemist.toString(), new Point(0, 0), Recipe.getAll().subList(0, 40)) ;
+            new NPCBanker(NPCJobs.banker.toString(), new Point(0, 0)) ;
+            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0)) ;
+            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0)) ;
+            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0)) ;
+            new NPCCitizen(NPCJobs.citizen.toString(), new Point(0, 0)) ;
+            new NPCCrafter(NPCJobs.crafter.toString(), new Point(0, 0), Recipe.getAll().subList(58, Recipe.getAll().size())) ;
+            new NPCDoctor(NPCJobs.doctor.toString(), new Point(0, 0)) ;
+            new NPCElemental(NPCJobs.elemental.toString(), new Point(0, 0)) ;
+            new NPCSeller(NPCJobs.equipsSeller.toString(), new Point(0, 0), getEquipsStock(i)) ;
+            new NPCSeller(NPCJobs.itemsSeller.toString(), new Point(0, 0), getItemsStock(i)) ;
+            new NPCSeller(NPCJobs.smuggleSeller.toString(), new Point(0, 0), getSmuggleStock(i)) ;
+            new NPCMaster(NPCJobs.master.toString(), new Point(0, 0)) ;
+            new NPCCrafter(NPCJobs.woodcrafter.toString(), new Point(0, 0), Recipe.getAll().subList(40, 58)) ;
+            new NPCForger(NPCJobs.forger.toString(), new Point(0, 0)) ;
+            new NPCSaver(NPCJobs.saver.toString(), new Point(0, 0)) ;
+            new NPCQuest(NPCJobs.questExp.toString(), new Point(0, 0), i) ;
         }
 
         for (int i = 0 ; i <= 59 - 1 ; i += 1) // number of quest NPCs
         {
-            new NPCQuest(NPCJobs.questItem.toString(), new Point(0, 0), NPC.getJobMenus().get(NPCJobs.questItem), i + 5) ;
+            new NPCQuest(NPCJobs.questItem.toString(), new Point(0, 0), i + 5) ;
         }
     }
     private static Map<Item, Integer> getEquipsStock(int cityID)

@@ -6,12 +6,12 @@ import java.awt.EventQueue ;
  * made with love by Salevieno and Larissa
  * @author Salevieno
  * @author Larissa
- * @version 0.134
+ * @version 0.135
  * @since 2022
  */
 public class MainGame3_4
 {
-	private static final String VERSION = "0.134" ;
+	private static final String VERSION = "0.135" ;
 		
 	public static void main(String[] args)
 	{

@@ -1,7 +1,6 @@
 package NPC;
 
 import java.awt.Point;
-import java.util.List;
 
 import liveBeings.Pet;
 import liveBeings.Player;
@@ -9,9 +8,9 @@ import main.Game;
 
 public class NPCSaver extends NPC
 {
-    public NPCSaver(String name, Point pos, List<NPCMenu> menus)
+    public NPCSaver(String name, Point pos)
 	{
-		super(NPCJobs.saver, name, pos, menus);
+		super(NPCJobs.saver, name, pos);
     }
 
 	protected void onEndInteraction() { }

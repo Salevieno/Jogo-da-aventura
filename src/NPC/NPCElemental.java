@@ -1,7 +1,6 @@
 package NPC;
 
 import java.awt.Point;
-import java.util.List;
 
 import liveBeings.Pet;
 import liveBeings.Player;
@@ -9,9 +8,9 @@ import windows.ElementalWindow;
 
 public class NPCElemental extends NPC
 {
-    public NPCElemental(String name, Point pos, List<NPCMenu> menus)
+    public NPCElemental(String name, Point pos)
     {
-        super(NPCJobs.elemental, name, pos, menus, new ElementalWindow());
+        super(NPCJobs.elemental, name, pos, new ElementalWindow());
     }
 
 	protected void onEndInteraction() { }

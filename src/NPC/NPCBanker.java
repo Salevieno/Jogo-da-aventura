@@ -1,7 +1,6 @@
 package NPC;
 
 import java.awt.Point;
-import java.util.List;
 
 import liveBeings.Pet;
 import liveBeings.Player;
@@ -11,9 +10,9 @@ import windows.BankWindow;
 public class NPCBanker extends NPC
 {
 
-    public NPCBanker(String name, Point pos, List<NPCMenu> menus)
+    public NPCBanker(String name, Point pos)
     {
-        super(NPCJobs.banker, name, pos, menus, new BankWindow());
+        super(NPCJobs.banker, name, pos, new BankWindow());
     }
 
 	protected void onEndInteraction() { }

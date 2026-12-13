@@ -1,0 +1,433 @@
+
+[
+    {
+        "job": 0,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres fabricar pociones con tus hierbas?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "Elige la poción que quieres fabricar:"
+            },
+            {
+                "fala": "¡Aquí tienes tu poción!"
+            },
+            {
+                "fala": "¡No tienes los ingredientes necesarios!"
+            },
+            {
+                "fala": "¡Gracias por venir!",
+                "opcoes": [
+                    "Adiós"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 1,
+        "menus": [
+            {
+                "fala": "Hola, ¿te gustaría utilizar el banco?",
+                "opcoes": [
+                    "Depositar oro",
+                    "Retirar oro",
+                    "Inversión segura",
+                    "Inversión arriesgada",
+                    "Solo estoy de paso"
+                ]
+            },
+            {
+                "fala": "¿Cuánto te gustaría depositar?"
+            },
+            {
+                "fala": "¿Cuánto te gustaría retirar?"
+            },
+            {
+                "fala": "¿Cuánto te gustaría invertir?"
+            },
+            {
+                "fala": "Por favor, introduce un número:"
+            },
+            {
+                "fala": "¡No tienes tanto dinero!"
+            },
+            {
+                "fala": "¡No tienes suficiente dinero para pagar la comisión del 1%!"
+            },
+            {
+                "fala": "¡Dinero depositado, hasta pronto!",
+                "opcoes": [
+                    "Hasta pronto"
+                ]
+            },
+            {
+                "fala": "¡Aquí tienes tu dinero, hasta pronto!",
+                "opcoes": [
+                    "Hasta pronto"
+                ]
+            },
+            {
+                "fala": "¡Gracias por venir!",
+                "opcoes": [
+                    "Hasta pronto"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 2,
+        "menus": [
+            {
+                "fala": "Quiero viajar a otras ciudades y conocer todo este mundo. ¡Sería tan fácil si no fuera por estas asquerosas criaturas!",
+                "opcoes": [
+                    "..."
+                ]
+            },
+            {
+                "fala": "Estos gusanos vagan por el bosque atacando aventureros y saqueando a ciudadanos inocentes.",
+                "opcoes": [
+                    "..."
+                ]
+            },
+            {
+                "fala": "¡Malditas criaturas, ojalá pudieran exterminarlas a todas!",
+                "opcoes": [
+                    "..."
+                ]
+            }
+        ]
+    },
+    {
+        "job": 3,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres fabricar objetos?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "Elige el objeto que quieres fabricar:"
+            },
+            {
+                "fala": "¡Aquí tienes tu objeto!"
+            },
+            {
+                "fala": "¡No tienes los materiales necesarios!"
+            },
+            {
+                "fala": "¡Gracias por venir!",
+                "opcoes": [
+                    "Adiós"
+                ]
+            },
+            {
+                "fala": "¿Cuántos objetos deseas fabricar?"
+            }
+        ]
+    },
+    {
+        "job": 4,
+        "menus": [
+            {
+                "fala": "Hola, ¿te gustaría curar estas heridas?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¡No estás herido!"
+            },
+            {
+                "fala": "¡Listo! Tu mascota ya está mejor."
+            },
+            {
+                "fala": "¡Listo! Disfruta de tu vida."
+            },
+            {
+                "fala": "¡Que tengas un buen día!",
+                "opcoes": [
+                    "Hasta pronto"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 5,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres cambiar el elemento de tu equipamiento?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "Adelante, no dudes en hacerlo.",
+                "opcoes": []
+            },
+            {
+                "fala": "¡Gracias y hasta pronto!",
+                "opcoes": [
+                    "Adiós"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 6,
+        "menus": [
+            {
+                "fala": "¡Aquí tenemos el mejor equipamiento! ¿Qué deseas?",
+                "opcoes": [
+                    "Comprar",
+                    "Vender"
+                ]
+            },
+            {
+                "fala": "¡Elige tu equipamiento!"
+            },
+            {
+                "fala": "¿Qué tienes para vender?",
+                "opcoes": []
+            }
+        ]
+    },
+    {
+        "job": 7,
+        "menus": [
+            {
+                "fala": "¡Tenemos todo tipo de artículos! ¡Acércate a la tienda! ¿Qué deseas?",
+                "opcoes": [
+                    "Comprar",
+                    "Vender"
+                ]
+            },
+            {
+                "fala": "¿Qué deseas comprar?"
+            },
+            {
+                "fala": "¿Qué tienes para vender?",
+                "opcoes": []
+            }
+        ]
+    },
+    {
+        "job": 8,
+        "menus": [
+            {
+                "fala": "Artículos especiales a precios exorbitantes. ¿Qué deseas?",
+                "opcoes": [
+                    "Comprar",
+                    "Vender"
+                ]
+            },
+            {
+                "fala": "¿Qué deseas comprar?"
+            },
+            {
+                "fala": "¿Qué tienes para vender?",
+                "opcoes": []
+            }
+        ]
+    },
+    {
+        "job": 9,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres mejorar tus habilidades?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "Elige una habilidad."
+            },
+            {
+                "fala": "¡Vaya, cuánto has crecido! ¿Estás listo para evolucionar?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¿En qué clase quieres evolucionar?"
+            },
+            {
+                "fala": "¡Felicidades! Ahora eres:",
+                "opcoes": [
+                    "Hasta luego."
+                ]
+            },
+            {
+                "fala": "En ese caso, ¿quieres mejorar tus habilidades?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¡Hasta la próxima!",
+                "opcoes": [
+                    "Hasta pronto"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 10,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres intercambiar tu madera por comida para mascotas?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¡Gracias por la madera!"
+            },
+            {
+                "fala": "¡Aquí tienes la comida para tu mascota!"
+            },
+            {
+                "fala": "¡No tienes madera!"
+            },
+            {
+                "fala": "¡Nos vemos por ahí!",
+                "opcoes": [
+                    "Adiós"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 11,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres forjar tu equipamiento?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¡Hasta la próxima!",
+                "opcoes": [
+                    "Hasta luego"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 12,
+        "menus": [
+            {
+                "fala": "Hola, ¿quieres guardar la partida?",
+                "opcoes": [
+                    "Sí",
+                    "No"
+                ]
+            },
+            {
+                "fala": "¿En qué espacio quieres guardar la partida?",
+                "opcoes": [
+                    "1",
+                    "2",
+                    "3"
+                ]
+            },
+            {
+                "fala": "¡Tu partida ha sido guardada!",
+                "opcoes": [
+                    "Aceptar"
+                ]
+            },
+            {
+                "fala": "¡Hasta la próxima!",
+                "opcoes": [
+                    "Hasta luego"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 13,
+        "menus": [
+            {
+                "fala": "Hola, ¿podrías deshacerte de algunas criaturas por mí?",
+                "opcoes": [
+                    "Claro",
+                    "Ahora no"
+                ]
+            },
+            {
+                "fala": "¡Genial! Consulta el pergamino de misiones para ver qué criaturas necesitas cazar.",
+                "opcoes": [
+                    "Vale"
+                ]
+            },
+            {
+                "fala": "Por favor, necesito que caces algunas criaturas más.",
+                "opcoes": [
+                    "Vale"
+                ]
+            },
+            {
+                "fala": "¡Gracias! Acepta esta recompensa:",
+                "opcoes": [
+                    "¡Genial!"
+                ]
+            },
+            {
+                "fala": "De acuerdo, hasta la próxima entonces.",
+                "opcoes": [
+                    "¡Hasta pronto!"
+                ]
+            }
+        ]
+    },
+    {
+        "job": 14,
+        "menus": [
+            {
+                "fala": "Hola, ¿podrías conseguir algunos objetos para que pueda fabricar algo?",
+                "opcoes": [
+                    "Claro",
+                    "Ahora no"
+                ]
+            },
+            {
+                "fala": "¡Genial! Consulta el pergamino de misiones para ver qué objetos necesitas conseguir.",
+                "opcoes": [
+                    "Vale"
+                ]
+            },
+            {
+                "fala": "Por favor, todavía necesito algunos objetos más.",
+                "opcoes": [
+                    "Vale"
+                ]
+            },
+            {
+                "fala": "¡Gracias! Aquí tienes, puedes quedarte con lo que he fabricado:",
+                "opcoes": [
+                    "¡Genial!"
+                ]
+            },
+            {
+                "fala": "De acuerdo, hasta la próxima entonces.",
+                "opcoes": [
+                    "¡Hasta pronto!"
+                ]
+            }
+        ]
+    }
+]
