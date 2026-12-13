@@ -16,12 +16,12 @@ public class Food extends Item implements UsableItem
 {
 	private final double lifeHeal ;
 	private final double MPHeal ;
-	private final int satiationHeal ;
+	private final double satiationHeal ;
 	
 	private static final Image FOOD_BERRY_ICON = ImageLoader.loadImage(Path.WINDOWS_IMG + "bagIcons\\" + "IconFoodBerry.png") ;
 	private static final Food[] ALL = new Food[60];
 	
-	public Food(int id, int price, double dropChance, double lifeHeal, double MPHeal, int SatiationHeal)
+	public Food(int id, int price, double dropChance, double lifeHeal, double MPHeal, double SatiationHeal)
 	{
 		super(id, "", "", imageFromID(id), price, dropChance) ;
 		this.lifeHeal = lifeHeal ;
@@ -43,7 +43,7 @@ public class Food extends Item implements UsableItem
 
 	public double getLifeHeal() {return lifeHeal ;}
 	public double getMPHeal() {return MPHeal ;}	
-	public int getSatiationHeal() {return satiationHeal ;}	
+	public double getSatiationHeal() {return satiationHeal ;}	
 	public static Food[] getAll() {return ALL ;}
 
 	public static Image imageFromID(int id) { return FOOD_BERRY_ICON ;}

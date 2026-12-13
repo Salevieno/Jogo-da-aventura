@@ -77,6 +77,8 @@ public class Settings
             language = Game.getLanguages().get((Game.getLanguages().indexOf(language) + 1) % Game.getLanguages().size()) ;
 
             // TODO incluir demais textos
+            // Items
+            // Criaturas
             GameMap.updateText(language) ;
             BagWindow.updateText(language) ;
             ForgeWindow.updateText(language) ;
